@@ -1,0 +1,291 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": true,
+            "source": "",
+            "start": 1e-05,
+            "step": 1e-05,
+            "stop": 5e-05
+        },
+        "loadLine": {
+            "enabled": true,
+            "resistance": 2200,
+            "voltage": 12
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 12
+        },
+        "type": "dc",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "idc",
+            "mirrored": false,
+            "position": [
+                288,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "30 µA",
+                    "unit": "A",
+                    "value": 3e-05
+                }
+            },
+            "refdes": "IB",
+            "rotation": 180
+        },
+        {
+            "id": "c2",
+            "libraryId": "npn",
+            "mirrored": false,
+            "position": [
+                432,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "EDU_NPN"
+                }
+            },
+            "refdes": "Q1",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                600,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "6 V",
+                    "unit": "V",
+                    "value": 6
+                }
+            },
+            "refdes": "VCE",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                360
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 13,
+    "junctions": [
+        [
+            600,
+            144
+        ],
+        [
+            372,
+            360
+        ],
+        [
+            456,
+            360
+        ]
+    ],
+    "lesson": {
+        "group": "Karakteristik eğrileri",
+        "purpose": "Farklı baz akımları için kolektör akımını VCE'ye karşı çizin, doyma ve aktif bölgeyi ayırın.",
+        "steps": [
+            "F5 ile çözün. Her eğri bir baz akımına aittir, IB 10 µA ile 50 µA arasında değişir.",
+            "Aktif bölgede IC / IB oranını okuyun. Bu modelde β yaklaşık 100'dür ve VCE ile az artar.",
+            "Yük doğrusu 12 V besleme ve 2,2 kΩ kolektör direnci içindir. IB = 30 µA için çalışma noktasını bulun.",
+            "Yük doğrusunun doyma bölgesine hangi baz akımında girdiğini kestirin."
+        ],
+        "topic": "IC-VCE eğri ailesi ve yük doğrusu"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c4",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                672,
+                144
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Transistör çıkış eğrileri",
+    "traces": [
+        {
+            "component": "c2",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w6",
+            "points": [
+                [
+                    288,
+                    252
+                ],
+                [
+                    288,
+                    240
+                ],
+                [
+                    396,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    456,
+                    204
+                ],
+                [
+                    456,
+                    144
+                ],
+                [
+                    600,
+                    144
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    600,
+                    144
+                ],
+                [
+                    672,
+                    144
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    600,
+                    144
+                ],
+                [
+                    600,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    288,
+                    324
+                ],
+                [
+                    288,
+                    360
+                ],
+                [
+                    372,
+                    360
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    372,
+                    360
+                ],
+                [
+                    456,
+                    360
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    456,
+                    360
+                ],
+                [
+                    600,
+                    360
+                ],
+                [
+                    600,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    456,
+                    276
+                ],
+                [
+                    456,
+                    360
+                ]
+            ]
+        }
+    ]
+}

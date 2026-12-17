@@ -1,0 +1,572 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 100000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "ac",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                240,
+                288
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "1 V",
+                    "unit": "V",
+                    "value": 1
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                240,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                336,
+                252
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                432,
+                252
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                492,
+                300
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 nF",
+                    "unit": "F",
+                    "value": 1e-08
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C2",
+            "rotation": 90
+        },
+        {
+            "id": "c11",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                492,
+                336
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c12",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                456,
+                156
+            ],
+            "properties": {
+                "deger": {
+                    "display": "20 nF",
+                    "unit": "F",
+                    "value": 2e-08
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 0
+        },
+        {
+            "id": "c16",
+            "libraryId": "opamp",
+            "mirrored": false,
+            "position": [
+                552,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "TL072"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c17",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                552,
+                204
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "15 V",
+                    "unit": "V",
+                    "value": 15
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c18",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                552,
+                276
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "-15 V",
+                    "unit": "V",
+                    "value": -15
+                }
+            },
+            "refdes": "V3",
+            "rotation": 180
+        },
+        {
+            "id": "c20",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                672,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c22",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                672,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 28,
+    "junctions": [
+        [
+            504,
+            156
+        ],
+        [
+            624,
+            240
+        ],
+        [
+            672,
+            240
+        ],
+        [
+            384,
+            252
+        ],
+        [
+            492,
+            252
+        ]
+    ],
+    "lesson": {
+        "group": "Filtreler",
+        "purpose": "Butterworth cevabını RC filtreyle karşılaştırın.",
+        "steps": [
+            "F5 ile çözün. Kesim frekansı 1 / (2π · R · √(C1 · C2)) ≈ 1,13 kHz olur.",
+            "Kesimden sonra eğimin dekat başına −40 dB olduğunu ölçüm imleçleriyle okuyun.",
+            "C1 değerini 100n yapın. Kesim frekansı düşer ve bu frekansta tepe oluşur."
+        ],
+        "topic": "İkinci dereceden aktif filtre"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                240,
+                252
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c23",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                720,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Sallen-Key alçak geçiren filtre",
+    "traces": [
+        {
+            "component": "c20",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w4",
+            "points": [
+                [
+                    240,
+                    252
+                ],
+                [
+                    300,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    372,
+                    252
+                ],
+                [
+                    384,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w24",
+            "points": [
+                [
+                    384,
+                    252
+                ],
+                [
+                    396,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    468,
+                    252
+                ],
+                [
+                    492,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w25",
+            "points": [
+                [
+                    492,
+                    252
+                ],
+                [
+                    516,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    492,
+                    252
+                ],
+                [
+                    492,
+                    264
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    384,
+                    252
+                ],
+                [
+                    384,
+                    156
+                ],
+                [
+                    420,
+                    156
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    492,
+                    156
+                ],
+                [
+                    504,
+                    156
+                ]
+            ]
+        },
+        {
+            "id": "w26",
+            "points": [
+                [
+                    504,
+                    156
+                ],
+                [
+                    624,
+                    156
+                ],
+                [
+                    624,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    516,
+                    228
+                ],
+                [
+                    504,
+                    228
+                ],
+                [
+                    504,
+                    156
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    588,
+                    240
+                ],
+                [
+                    624,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w27",
+            "points": [
+                [
+                    624,
+                    240
+                ],
+                [
+                    672,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w28",
+            "points": [
+                [
+                    672,
+                    240
+                ],
+                [
+                    720,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    672,
+                    240
+                ],
+                [
+                    672,
+                    252
+                ]
+            ]
+        }
+    ]
+}

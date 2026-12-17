@@ -1,0 +1,449 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "10 V",
+                    "unit": "V",
+                    "value": 10
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                480,
+                204
+            ],
+            "properties": {
+                "model": {
+                    "text": "1N4148"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 90
+        },
+        {
+            "id": "c9",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                480,
+                276
+            ],
+            "properties": {
+                "deger": {
+                    "display": "3 V",
+                    "unit": "V",
+                    "value": 3
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c10",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                576,
+                204
+            ],
+            "properties": {
+                "model": {
+                    "text": "1N4148"
+                }
+            },
+            "refdes": "D2",
+            "rotation": 270
+        },
+        {
+            "id": "c11",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                576,
+                276
+            ],
+            "properties": {
+                "deger": {
+                    "display": "3 V",
+                    "unit": "V",
+                    "value": 3
+                }
+            },
+            "refdes": "V3",
+            "rotation": 180
+        },
+        {
+            "id": "c14",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                672,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c16",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 23,
+    "junctions": [
+        [
+            480,
+            168
+        ],
+        [
+            576,
+            168
+        ],
+        [
+            672,
+            168
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            480,
+            312
+        ],
+        [
+            576,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Kırpıcılar",
+        "purpose": "Sinüs işaretini +3,6 V ile −3,6 V arasında sınırlayın.",
+        "steps": [
+            "F5 ile çözün. Çıkışın iki düzey arasında kaldığını ölçüm tablosundan okuyun.",
+            "V2 ve V3 değerlerini farklı yapıp simetrik olmayan kırpma elde edin.",
+            "V1 genliğini 3 V yapın. Kırpma ortadan kalkar."
+        ],
+        "topic": "İki öngerilimli diyotla sınırlama"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c17",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                732,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Çift taraflı kırpıcı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c14",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    480,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    576,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    672,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    672,
+                    168
+                ],
+                [
+                    672,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    672,
+                    276
+                ],
+                [
+                    672,
+                    312
+                ],
+                [
+                    576,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    480,
+                    312
+                ],
+                [
+                    576,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    672,
+                    168
+                ],
+                [
+                    732,
+                    168
+                ]
+            ]
+        }
+    ]
+}

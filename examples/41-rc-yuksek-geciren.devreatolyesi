@@ -1,0 +1,312 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "ac",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "1 V",
+                    "unit": "V",
+                    "value": 1
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 nF",
+                    "unit": "F",
+                    "value": 1e-07
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 0
+        },
+        {
+            "id": "c10",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                504,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c12",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 15,
+    "junctions": [
+        [
+            504,
+            168
+        ],
+        [
+            372,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Filtreler",
+        "purpose": "Kesim frekansının altında kazancın dekat başına 20 dB düştüğünü görün.",
+        "steps": [
+            "F5 ile çözün. Kesim frekansı 1 / (2π · R1 · C1) ≈ 1,59 kHz'tir.",
+            "Kesimde fazın +45° olduğunu ölçüm imleciyle doğrulayın."
+        ],
+        "topic": "Alçak frekansların bastırılması"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c13",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                564,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "RC yüksek geçiren filtre",
+    "traces": [
+        {
+            "component": "c10",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    504,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    504,
+                    168
+                ],
+                [
+                    504,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    504,
+                    276
+                ],
+                [
+                    504,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    504,
+                    168
+                ],
+                [
+                    564,
+                    168
+                ]
+            ]
+        }
+    ]
+}

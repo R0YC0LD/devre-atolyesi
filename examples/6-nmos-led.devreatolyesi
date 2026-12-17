@@ -1,0 +1,441 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.02
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                648,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "vpulse",
+            "mirrored": false,
+            "position": [
+                240,
+                324
+            ],
+            "properties": {
+                "dusme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                },
+                "gecikme": {
+                    "display": "1 ms",
+                    "unit": "s",
+                    "value": 0.001
+                },
+                "genislik": {
+                    "display": "4 ms",
+                    "unit": "s",
+                    "value": 0.004
+                },
+                "periyot": {
+                    "display": "10 ms",
+                    "unit": "s",
+                    "value": 0.01
+                },
+                "v1": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "v2": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                },
+                "yukselme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                336,
+                264
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 Ω",
+                    "unit": "ohm",
+                    "value": 100
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 0
+        },
+        {
+            "id": "c4",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                492,
+                96
+            ],
+            "properties": {
+                "deger": {
+                    "display": "560 Ω",
+                    "unit": "ohm",
+                    "value": 560
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "led",
+            "mirrored": false,
+            "position": [
+                432,
+                156
+            ],
+            "properties": {
+                "model": {
+                    "text": "LED_KIRMIZI"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 90
+        },
+        {
+            "id": "c6",
+            "libraryId": "nmos",
+            "mirrored": false,
+            "position": [
+                408,
+                264
+            ],
+            "properties": {
+                "l": {
+                    "display": "1 µm",
+                    "unit": "m",
+                    "value": 1e-06
+                },
+                "model": {
+                    "text": "EDU_NMOS"
+                },
+                "w": {
+                    "display": "1 mm",
+                    "unit": "m",
+                    "value": 0.001
+                }
+            },
+            "refdes": "M1",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                432,
+                384
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 19,
+    "junctions": [
+        [
+            432,
+            216
+        ],
+        [
+            432,
+            384
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Geçide uygulanan 0-5 V darbenin LED akımını nasıl açıp kapattığını izleyin.",
+        "steps": [
+            "F5 ile çözün. Geçit 5 V iken OUT sıfıra yaklaşır ve LED akımı akar.",
+            "Ölçüm imleçleriyle LED akımını okuyup (12 V − LED gerilimi) / R1 hesabıyla karşılaştırın.",
+            "V2 üst seviyesini 1,5 V yapın. MOSFET tam iletime geçmez, akım düşer.",
+            "R1 değerini 1k yapın ve LED akımının yarıya indiğini gözleyin."
+        ],
+        "topic": "MOSFET'in anahtar olarak kullanımı"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c7",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                504,
+                216
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                240,
+                264
+            ],
+            "properties": {
+                "ad": {
+                    "text": "GATE"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "NMOS ile LED sürme",
+    "traces": [
+        {
+            "component": "c2",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c5",
+            "kind": "voltage",
+            "pin": 1
+        },
+        {
+            "component": "c5",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w10",
+            "points": [
+                [
+                    240,
+                    288
+                ],
+                [
+                    240,
+                    264
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    240,
+                    264
+                ],
+                [
+                    300,
+                    264
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    432,
+                    120
+                ],
+                [
+                    432,
+                    96
+                ],
+                [
+                    456,
+                    96
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    528,
+                    96
+                ],
+                [
+                    648,
+                    96
+                ],
+                [
+                    648,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    432,
+                    192
+                ],
+                [
+                    432,
+                    216
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    432,
+                    216
+                ],
+                [
+                    432,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    432,
+                    216
+                ],
+                [
+                    504,
+                    216
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    240,
+                    360
+                ],
+                [
+                    240,
+                    384
+                ],
+                [
+                    432,
+                    384
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    432,
+                    384
+                ],
+                [
+                    648,
+                    384
+                ],
+                [
+                    648,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    432,
+                    300
+                ],
+                [
+                    432,
+                    384
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,557 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                288,
+                264
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "1 V",
+                    "unit": "V",
+                    "value": 1
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                288,
+                300
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                168,
+                216
+            ],
+            "properties": {
+                "deger": {
+                    "display": "2 V",
+                    "unit": "V",
+                    "value": 2
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                168,
+                252
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                228
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                180
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 0
+        },
+        {
+            "id": "c12",
+            "libraryId": "opamp",
+            "mirrored": false,
+            "position": [
+                480,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "LM741"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c13",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                480,
+                204
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "15 V",
+                    "unit": "V",
+                    "value": 15
+                }
+            },
+            "refdes": "V3",
+            "rotation": 0
+        },
+        {
+            "id": "c14",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                480,
+                276
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "-15 V",
+                    "unit": "V",
+                    "value": -15
+                }
+            },
+            "refdes": "V4",
+            "rotation": 180
+        },
+        {
+            "id": "c15",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                480,
+                132
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RF",
+            "rotation": 0
+        },
+        {
+            "id": "c19",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                420,
+                288
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c21",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                600,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c23",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                600,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 28,
+    "junctions": [
+        [
+            432,
+            180
+        ],
+        [
+            432,
+            228
+        ],
+        [
+            552,
+            240
+        ],
+        [
+            600,
+            240
+        ]
+    ],
+    "lesson": {
+        "group": "Opamp devreleri",
+        "purpose": "Bir sinüs ile bir doğru gerilimi toplayıp ters çevirin.",
+        "steps": [
+            "F5 ile çözün. Çıkış −(V1 + V2) olur, 1 V genlikli sinüs −2 V çevresinde salınır.",
+            "R2 değerini 5k yapın. V2'nin ağırlığı iki katına çıkar."
+        ],
+        "topic": "İşaretlerin ağırlıklı toplanması"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c4",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                288,
+                228
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c24",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                660,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Eviren toplayıcı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c21",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    288,
+                    228
+                ],
+                [
+                    336,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    168,
+                    180
+                ],
+                [
+                    336,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    408,
+                    228
+                ],
+                [
+                    432,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w25",
+            "points": [
+                [
+                    432,
+                    228
+                ],
+                [
+                    444,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    408,
+                    180
+                ],
+                [
+                    432,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    432,
+                    228
+                ],
+                [
+                    432,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w26",
+            "points": [
+                [
+                    432,
+                    180
+                ],
+                [
+                    432,
+                    132
+                ],
+                [
+                    444,
+                    132
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    516,
+                    132
+                ],
+                [
+                    552,
+                    132
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    444,
+                    252
+                ],
+                [
+                    420,
+                    252
+                ],
+                [
+                    420,
+                    288
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    516,
+                    240
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w27",
+            "points": [
+                [
+                    552,
+                    240
+                ],
+                [
+                    600,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w28",
+            "points": [
+                [
+                    600,
+                    240
+                ],
+                [
+                    660,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    600,
+                    240
+                ],
+                [
+                    600,
+                    252
+                ]
+            ]
+        }
+    ]
+}

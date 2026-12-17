@@ -1,0 +1,226 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": true,
+            "resistance": 100,
+            "voltage": 1
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.005,
+            "stop": 0.75
+        },
+        "type": "dc",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                288,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "700 mV",
+                    "unit": "V",
+                    "value": 0.7
+                }
+            },
+            "refdes": "VD",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                432,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "DEDU"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 90
+        },
+        {
+            "id": "c4",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                360,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 9,
+    "junctions": [
+        [
+            432,
+            168
+        ],
+        [
+            360,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Karakteristik eğrileri",
+        "purpose": "Diyot akımının gerilimle üstel artışını çizin, yük doğrusuyla çalışma noktasını bulun.",
+        "steps": [
+            "F5 ile çözün. Yatay eksen VD kaynağı, yani diyot gerilimidir.",
+            "Yük doğrusu 1 V kaynak ve 100 Ω direnç içindir. Eğriyle kesiştiği noktayı ölçüm imleciyle okuyun.",
+            "Çözücü bölümünde R değerini 50 Ω yapın. Kesişme noktasının yukarı kaydığını görün.",
+            "Akımın on katına çıkması için gereken gerilim artışını okuyun. Bu modelde yaklaşık 107 mV'tur."
+        ],
+        "topic": "Üstel karakteristik ve yük doğrusu"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                504,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Diyot akım-gerilim eğrisi",
+    "traces": [
+        {
+            "component": "c2",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w5",
+            "points": [
+                [
+                    288,
+                    204
+                ],
+                [
+                    288,
+                    168
+                ],
+                [
+                    432,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    432,
+                    168
+                ],
+                [
+                    504,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    432,
+                    168
+                ],
+                [
+                    432,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    288,
+                    276
+                ],
+                [
+                    288,
+                    312
+                ],
+                [
+                    360,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    360,
+                    312
+                ],
+                [
+                    432,
+                    312
+                ],
+                [
+                    432,
+                    276
+                ]
+            ]
+        }
+    ]
+}

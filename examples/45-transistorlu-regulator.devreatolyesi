@@ -1,0 +1,421 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.03
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "100 Hz",
+                    "unit": "Hz",
+                    "value": 100
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "2 V",
+                    "unit": "V",
+                    "value": 2
+                },
+                "ofset": {
+                    "display": "18 V",
+                    "unit": "V",
+                    "value": 18
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "npn",
+            "mirrored": false,
+            "position": [
+                408,
+                192
+            ],
+            "properties": {
+                "model": {
+                    "text": "BD139-16"
+                }
+            },
+            "refdes": "Q1",
+            "rotation": 270
+        },
+        {
+            "id": "c7",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                336,
+                204
+            ],
+            "properties": {
+                "deger": {
+                    "display": "390 Ω",
+                    "unit": "ohm",
+                    "value": 390
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c9",
+            "libraryId": "zener",
+            "mirrored": false,
+            "position": [
+                408,
+                276
+            ],
+            "properties": {
+                "iz": {
+                    "display": "5 mA",
+                    "unit": "A",
+                    "value": 0.005
+                },
+                "rz": {
+                    "display": "20 Ω",
+                    "unit": "ohm",
+                    "value": 20
+                },
+                "vz": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "D1",
+            "rotation": 270
+        },
+        {
+            "id": "c13",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                552,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 Ω",
+                    "unit": "ohm",
+                    "value": 100
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c15",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 21,
+    "junctions": [
+        [
+            336,
+            168
+        ],
+        [
+            552,
+            168
+        ],
+        [
+            408,
+            240
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            408,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Regülatörler",
+        "purpose": "Zener diyotun tek başına veremeyeceği yük akımını transistörle sağlayın.",
+        "steps": [
+            "F5 ile çözün. Çıkış VZ − VBE ≈ 11,3 V'tur.",
+            "Q1 baz akımını yük akımıyla karşılaştırın, oran transistörün akım kazancıdır.",
+            "RL değerini 50 yapın. Çıkışın çok az düştüğünü görün."
+        ],
+        "topic": "Zener akımının transistörle büyütülmesi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c16",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                612,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Transistörlü seri regülatör",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c13",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    336,
+                    168
+                ],
+                [
+                    372,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    336,
+                    240
+                ],
+                [
+                    408,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    408,
+                    240
+                ],
+                [
+                    408,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    444,
+                    168
+                ],
+                [
+                    552,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    552,
+                    168
+                ],
+                [
+                    552,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    552,
+                    276
+                ],
+                [
+                    552,
+                    312
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    552,
+                    168
+                ],
+                [
+                    612,
+                    168
+                ]
+            ]
+        }
+    ]
+}

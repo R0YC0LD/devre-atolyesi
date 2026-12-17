@@ -1,0 +1,545 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-04
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.3
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "50 Hz",
+                    "unit": "Hz",
+                    "value": 50
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "ecap",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 µF",
+                    "unit": "F",
+                    "value": 1e-04
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 180
+        },
+        {
+            "id": "c11",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                456,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "1N4007"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 270
+        },
+        {
+            "id": "c12",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                528,
+                168
+            ],
+            "properties": {
+                "model": {
+                    "text": "1N4007"
+                }
+            },
+            "refdes": "D2",
+            "rotation": 0
+        },
+        {
+            "id": "c16",
+            "libraryId": "ecap",
+            "mirrored": false,
+            "position": [
+                600,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 µF",
+                    "unit": "F",
+                    "value": 1e-04
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C2",
+            "rotation": 90
+        },
+        {
+            "id": "c19",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                684,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c21",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 29,
+    "junctions": [
+        [
+            456,
+            168
+        ],
+        [
+            600,
+            168
+        ],
+        [
+            684,
+            168
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            456,
+            312
+        ],
+        [
+            600,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Doğrultucular",
+        "purpose": "12 V tepe değerli kaynaktan yaklaşık 22,5 V doğru gerilim elde edin.",
+        "steps": [
+            "F5 ile çözün. Çıkışın birkaç periyotta 2 · Vtepe − 2 · VD değerine yükseldiğini izleyin.",
+            "X noktasının kenetlenmiş bir sinüs olduğunu görün.",
+            "R1 değerini 1k yapın. Yük akımı arttıkça çıkış düşer ve dalgalanır."
+        ],
+        "topic": "Kenetleyici ve tepe dedektörünün birleşimi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c8",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                432,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "X"
+                }
+            },
+            "refdes": "",
+            "rotation": 270
+        },
+        {
+            "id": "c22",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                744,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Gerilim katlayıcı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c11",
+            "kind": "voltage",
+            "pin": 1
+        },
+        {
+            "component": "c19",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    432,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w24",
+            "points": [
+                [
+                    432,
+                    168
+                ],
+                [
+                    456,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w25",
+            "points": [
+                [
+                    456,
+                    168
+                ],
+                [
+                    492,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    456,
+                    168
+                ],
+                [
+                    456,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    456,
+                    276
+                ],
+                [
+                    456,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    564,
+                    168
+                ],
+                [
+                    600,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w26",
+            "points": [
+                [
+                    600,
+                    168
+                ],
+                [
+                    684,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    600,
+                    168
+                ],
+                [
+                    600,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    600,
+                    276
+                ],
+                [
+                    600,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    684,
+                    168
+                ],
+                [
+                    684,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    684,
+                    276
+                ],
+                [
+                    684,
+                    312
+                ],
+                [
+                    600,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w27",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    456,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w28",
+            "points": [
+                [
+                    456,
+                    312
+                ],
+                [
+                    600,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w23",
+            "points": [
+                [
+                    684,
+                    168
+                ],
+                [
+                    744,
+                    168
+                ]
+            ]
+        }
+    ]
+}

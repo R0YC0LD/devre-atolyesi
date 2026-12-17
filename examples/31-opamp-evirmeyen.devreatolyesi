@@ -1,0 +1,461 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 10000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                288
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "500 mV",
+                    "unit": "V",
+                    "value": 0.5
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                264,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "opamp",
+            "mirrored": false,
+            "position": [
+                480,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "LM741"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                480,
+                204
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "15 V",
+                    "unit": "V",
+                    "value": 15
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                480,
+                276
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "-15 V",
+                    "unit": "V",
+                    "value": -15
+                }
+            },
+            "refdes": "V3",
+            "rotation": 180
+        },
+        {
+            "id": "c9",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                480,
+                156
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RF",
+            "rotation": 0
+        },
+        {
+            "id": "c12",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                384,
+                180
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c15",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                336,
+                180
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c17",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                600,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c19",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                600,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 23,
+    "junctions": [
+        [
+            432,
+            180
+        ],
+        [
+            552,
+            240
+        ],
+        [
+            600,
+            240
+        ]
+    ],
+    "lesson": {
+        "group": "Opamp devreleri",
+        "purpose": "Girişi yüklemeden 1 + RF / R1 = 11 kat kazanç elde edin.",
+        "steps": [
+            "F5 ile çözün. Çıkış girişle aynı fazdadır ve 11 katıdır.",
+            "Multimetreyle U1'in + ve − uçları arasındaki gerilimi ölçün. Birkaç mV olmalıdır.",
+            "Frekans analizine geçip −3 dB noktasını okuyun. Kazanç bant çarpımı / 11 değerine yakındır."
+        ],
+        "topic": "Yüksek giriş dirençli yükselteç"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c4",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                252
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c20",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                660,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Evirmeyen yükselteç",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c17",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    252
+                ],
+                [
+                    444,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    444,
+                    228
+                ],
+                [
+                    432,
+                    228
+                ],
+                [
+                    432,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    432,
+                    180
+                ],
+                [
+                    432,
+                    156
+                ],
+                [
+                    444,
+                    156
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    516,
+                    156
+                ],
+                [
+                    552,
+                    156
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    420,
+                    180
+                ],
+                [
+                    432,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    348,
+                    180
+                ],
+                [
+                    336,
+                    180
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    516,
+                    240
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    552,
+                    240
+                ],
+                [
+                    600,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w23",
+            "points": [
+                [
+                    600,
+                    240
+                ],
+                [
+                    660,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    600,
+                    240
+                ],
+                [
+                    600,
+                    252
+                ]
+            ]
+        }
+    ]
+}

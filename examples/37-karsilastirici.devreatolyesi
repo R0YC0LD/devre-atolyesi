@@ -1,0 +1,419 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                216,
+                288
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "2 V",
+                    "unit": "V",
+                    "value": 2
+                },
+                "ofset": {
+                    "display": "2,5 V",
+                    "unit": "V",
+                    "value": 2.5
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                216,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                360,
+                156
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c6",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                300,
+                192
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                360,
+                120
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                264,
+                192
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c10",
+            "libraryId": "karsilastirici",
+            "mirrored": false,
+            "position": [
+                480,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "LM393"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c11",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                480,
+                204
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                }
+            },
+            "refdes": "V3",
+            "rotation": 0
+        },
+        {
+            "id": "c12",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                480,
+                276
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c13",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                552,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "4,7 kΩ",
+                    "unit": "ohm",
+                    "value": 4700
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R3",
+            "rotation": 90
+        },
+        {
+            "id": "c14",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                552,
+                132
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                }
+            },
+            "refdes": "V4",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 19,
+    "junctions": [
+        [
+            360,
+            192
+        ],
+        [
+            552,
+            240
+        ]
+    ],
+    "lesson": {
+        "group": "Opamp devreleri",
+        "purpose": "Sinüs işaretini 2,5 V referansla karşılaştırıp kare dalgaya çevirin.",
+        "steps": [
+            "F5 ile çözün. Giriş 2,5 V'un üstündeyken OUT 5 V'a çıkar.",
+            "R2 değerini 2k2 yapın. Referans düşer, darbe genişler.",
+            "R3 elemanını silin. Açık kollektör çıkış çekme direnci olmadan yüksek düzeye çıkamaz."
+        ],
+        "topic": "Açık kollektör çıkış ve referans gerilimi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c4",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                216,
+                252
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c17",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                624,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Gerilim karşılaştırıcı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c13",
+            "kind": "voltage",
+            "pin": 1
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    216,
+                    252
+                ],
+                [
+                    444,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    336,
+                    192
+                ],
+                [
+                    360,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    360,
+                    192
+                ],
+                [
+                    432,
+                    192
+                ],
+                [
+                    432,
+                    228
+                ],
+                [
+                    444,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    552,
+                    204
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    516,
+                    240
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    552,
+                    240
+                ],
+                [
+                    624,
+                    240
+                ]
+            ]
+        }
+    ]
+}

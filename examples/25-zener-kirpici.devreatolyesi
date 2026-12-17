@@ -1,0 +1,402 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "10 V",
+                    "unit": "V",
+                    "value": 10
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "zener",
+            "mirrored": false,
+            "position": [
+                480,
+                204
+            ],
+            "properties": {
+                "iz": {
+                    "display": "5 mA",
+                    "unit": "A",
+                    "value": 0.005
+                },
+                "rz": {
+                    "display": "35 Ω",
+                    "unit": "ohm",
+                    "value": 35
+                },
+                "vz": {
+                    "display": "5,1 V",
+                    "unit": "V",
+                    "value": 5.1
+                }
+            },
+            "refdes": "D1",
+            "rotation": 270
+        },
+        {
+            "id": "c9",
+            "libraryId": "zener",
+            "mirrored": false,
+            "position": [
+                480,
+                276
+            ],
+            "properties": {
+                "iz": {
+                    "display": "5 mA",
+                    "unit": "A",
+                    "value": 0.005
+                },
+                "rz": {
+                    "display": "35 Ω",
+                    "unit": "ohm",
+                    "value": 35
+                },
+                "vz": {
+                    "display": "5,1 V",
+                    "unit": "V",
+                    "value": 5.1
+                }
+            },
+            "refdes": "D2",
+            "rotation": 90
+        },
+        {
+            "id": "c12",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                576,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c14",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 19,
+    "junctions": [
+        [
+            480,
+            168
+        ],
+        [
+            576,
+            168
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            480,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Kırpıcılar",
+        "purpose": "Öngerilim kaynağı kullanmadan iki yönde kırpma yapın.",
+        "steps": [
+            "F5 ile çözün. Çıkış yaklaşık ±(VZ + VD) = ±5,8 V'ta kesilir.",
+            "D2 Zener gerilimini 3,3 V yapın. Yalnız bir yöndeki düzey değişir, hangisi olduğunu açıklayın."
+        ],
+        "topic": "Ters seri bağlı iki Zener"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c15",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                636,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Zener diyotlu çift taraflı kırpıcı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c12",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    480,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    576,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    576,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    576,
+                    276
+                ],
+                [
+                    576,
+                    312
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    636,
+                    168
+                ]
+            ]
+        }
+    ]
+}

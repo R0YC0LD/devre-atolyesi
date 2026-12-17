@@ -1,0 +1,384 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.003
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vpulse",
+            "mirrored": false,
+            "position": [
+                264,
+                264
+            ],
+            "properties": {
+                "dusme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                },
+                "gecikme": {
+                    "display": "100 µs",
+                    "unit": "s",
+                    "value": 1e-04
+                },
+                "genislik": {
+                    "display": "500 µs",
+                    "unit": "s",
+                    "value": 5e-04
+                },
+                "periyot": {
+                    "display": "1 ms",
+                    "unit": "s",
+                    "value": 0.001
+                },
+                "v1": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "v2": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                },
+                "yukselme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                264,
+                300
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                336,
+                228
+            ],
+            "properties": {
+                "deger": {
+                    "display": "470 Ω",
+                    "unit": "ohm",
+                    "value": 470
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "opto",
+            "mirrored": false,
+            "position": [
+                432,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "EDU_OPTO"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                300
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c11",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                492,
+                300
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c13",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                540,
+                180
+            ],
+            "properties": {
+                "deger": {
+                    "display": "4,7 kΩ",
+                    "unit": "ohm",
+                    "value": 4700
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c15",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                540,
+                144
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 17,
+    "junctions": [
+        [
+            540,
+            228
+        ]
+    ],
+    "lesson": {
+        "group": "Zamanlayıcı ve güç denetimi",
+        "purpose": "Giriş ile çıkış arasında elektriksel bağ olmadan işaret aktarın.",
+        "steps": [
+            "F5 ile çözün. Giriş 5 V iken çıkış sıfıra iner, devre işareti tersler.",
+            "LED akımını (5 − 1,1) / R1 hesabıyla karşılaştırın.",
+            "R1 değerini 10k yapın. LED akımı yetmez, çıkış tam inmez."
+        ],
+        "topic": "Işıkla işaret aktarma"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                228
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c16",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                600,
+                228
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Optokuplörle yalıtılmış çıkış",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c13",
+            "kind": "voltage",
+            "pin": 1
+        }
+    ],
+    "wires": [
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    228
+                ],
+                [
+                    300,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    372,
+                    228
+                ],
+                [
+                    396,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    396,
+                    252
+                ],
+                [
+                    372,
+                    252
+                ],
+                [
+                    372,
+                    300
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    468,
+                    252
+                ],
+                [
+                    492,
+                    252
+                ],
+                [
+                    492,
+                    300
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    468,
+                    228
+                ],
+                [
+                    540,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    540,
+                    228
+                ],
+                [
+                    600,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    540,
+                    216
+                ],
+                [
+                    540,
+                    228
+                ]
+            ]
+        }
+    ]
+}

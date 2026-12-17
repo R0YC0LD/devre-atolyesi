@@ -1,0 +1,11 @@
+* Devre Atolyesi - common-emitter NPN bias point
+* The model below is generic for education; it is not a 2N2222 vendor model.
+VCC vcc 0 DC 12
+R1 vcc base 100k
+R2 base 0 18k
+RC vcc collector 4.7k
+RE emitter 0 1k
+Q1 collector base emitter EDU_NPN
+.model EDU_NPN NPN(IS=1e-14 BF=100 VAF=100 IKF=0.1 CJE=20p CJC=10p TF=0.5n TR=50n)
+.op
+.end

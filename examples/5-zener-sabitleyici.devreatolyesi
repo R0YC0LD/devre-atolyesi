@@ -1,0 +1,377 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "op",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "470 Ω",
+                    "unit": "ohm",
+                    "value": 470
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "zener",
+            "mirrored": false,
+            "position": [
+                480,
+                240
+            ],
+            "properties": {
+                "iz": {
+                    "display": "5 mA",
+                    "unit": "A",
+                    "value": 0.005
+                },
+                "rz": {
+                    "display": "10 Ω",
+                    "unit": "ohm",
+                    "value": 10
+                },
+                "vz": {
+                    "display": "5,1 V",
+                    "unit": "V",
+                    "value": 5.1
+                }
+            },
+            "refdes": "D1",
+            "rotation": 270
+        },
+        {
+            "id": "c4",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                576,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c7",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 18,
+    "junctions": [
+        [
+            480,
+            168
+        ],
+        [
+            576,
+            168
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            480,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Regülatörler",
+        "purpose": "5,1 V Zener diyodun yük değişse de çıkışı nasıl sabit tuttuğunu ve sınırını inceleyin.",
+        "steps": [
+            "F5 ile çözün. OUT yaklaşık 5,1 V olmalıdır.",
+            "Görünüm > Dal akımlarını göster ile R1 akımının Zener ve yük arasında paylaşıldığını görün.",
+            "V1 değerini 15 yapın. Çıkış çok az değişir, artan akımın tamamına yakını Zener üzerinden geçer.",
+            "R2 değerini 220 yapın. Zener iletimden çıkar, çıkış bölücü hesabına uyar."
+        ],
+        "topic": "Ters kırılmada çalışma ve yük etkisi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c5",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c6",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                648,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Zener gerilim sabitleyici",
+    "traces": [
+    ],
+    "wires": [
+        {
+            "id": "w8",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    480,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    576,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    648,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    480,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    576,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    480,
+                    312
+                ],
+                [
+                    576,
+                    312
+                ],
+                [
+                    576,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    480,
+                    276
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        }
+    ]
+}

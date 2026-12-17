@@ -1,0 +1,512 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.03
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "100 Hz",
+                    "unit": "Hz",
+                    "value": 100
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "2 V",
+                    "unit": "V",
+                    "value": 2
+                },
+                "ofset": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                336,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "330 nF",
+                    "unit": "F",
+                    "value": 3.3e-07
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 90
+        },
+        {
+            "id": "c9",
+            "libraryId": "regulator",
+            "mirrored": false,
+            "position": [
+                408,
+                168
+            ],
+            "properties": {
+                "model": {
+                    "text": "LM7805"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c14",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                492,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 nF",
+                    "unit": "F",
+                    "value": 1e-07
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C2",
+            "rotation": 90
+        },
+        {
+            "id": "c17",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                576,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "50 Ω",
+                    "unit": "ohm",
+                    "value": 50
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c19",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 27,
+    "junctions": [
+        [
+            336,
+            168
+        ],
+        [
+            492,
+            168
+        ],
+        [
+            576,
+            168
+        ],
+        [
+            336,
+            312
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            408,
+            312
+        ],
+        [
+            492,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Regülatörler",
+        "purpose": "Girişteki 4 V'luk dalgalanmanın çıkışa yansımadığını ölçün.",
+        "steps": [
+            "F5 ile çözün. Giriş 10 V ile 14 V arasında değişirken çıkış 5 V kalır.",
+            "V1 ofsetini 8 yapın. Giriş 7 V'un altına indiğinde çıkış da düşer.",
+            "Regülatörde harcanan gücü (VGİRİŞ − 5) · I ile hesaplayın."
+        ],
+        "topic": "Tümleşik regülatör ve giriş dalgalanması"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c20",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                636,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "7805 ile sabit +5 V",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c17",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    336,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    336,
+                    168
+                ],
+                [
+                    372,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    336,
+                    168
+                ],
+                [
+                    336,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    336,
+                    276
+                ],
+                [
+                    336,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    408,
+                    204
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    444,
+                    168
+                ],
+                [
+                    492,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w23",
+            "points": [
+                [
+                    492,
+                    168
+                ],
+                [
+                    576,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    492,
+                    168
+                ],
+                [
+                    492,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    492,
+                    276
+                ],
+                [
+                    492,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    576,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    576,
+                    276
+                ],
+                [
+                    576,
+                    312
+                ],
+                [
+                    492,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w24",
+            "points": [
+                [
+                    336,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w25",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w26",
+            "points": [
+                [
+                    408,
+                    312
+                ],
+                [
+                    492,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    636,
+                    168
+                ]
+            ]
+        }
+    ]
+}

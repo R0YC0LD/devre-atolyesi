@@ -1,0 +1,7 @@
+* Devre Atolyesi - half-wave rectifier (generic educational diode)
+V1 in 0 SIN(0 12 50)
+D1 in out DEDU
+RLOAD out 0 1k
+.model DEDU D(IS=2n RS=0.5 N=1.8 CJO=8p M=0.33 VJ=0.7 BV=1000 IBV=10u)
+.tran 100u 60m 0 100u
+.end

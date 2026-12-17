@@ -1,0 +1,306 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 5e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.06
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "50 Hz",
+                    "unit": "Hz",
+                    "value": 50
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "model": {
+                    "text": "1N4007"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 180
+        },
+        {
+            "id": "c10",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                540,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c12",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 15,
+    "junctions": [
+        [
+            540,
+            168
+        ],
+        [
+            372,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Doğrultucular",
+        "purpose": "Diyot ters çevrildiğinde yalnız negatif yarım dalgaların yüke geçtiğini görün.",
+        "steps": [
+            "F5 ile çözün. V(OUT) pozitif yarım dalgalarda sıfırdır, en küçük değeri yaklaşık −11,3 V olur.",
+            "Ölçüm tablosunda V(OUT) ortalamasını okuyun. Yaklaşık −Vtepe / π beklenir.",
+            "D1 elemanını R ile iki kez döndürün, çıkış pozitife döner."
+        ],
+        "topic": "Diyot yönünün çıkış kutbuna etkisi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c13",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                600,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Negatif yarım dalga doğrultucu",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c10",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    540,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    540,
+                    168
+                ],
+                [
+                    540,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    540,
+                    276
+                ],
+                [
+                    540,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    540,
+                    168
+                ],
+                [
+                    600,
+                    168
+                ]
+            ]
+        }
+    ]
+}

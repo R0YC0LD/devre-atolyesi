@@ -1,0 +1,438 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.012
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vpulse",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "dusme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genislik": {
+                    "display": "20 ms",
+                    "unit": "s",
+                    "value": 0.02
+                },
+                "periyot": {
+                    "display": "40 ms",
+                    "unit": "s",
+                    "value": 0.04
+                },
+                "v1": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "v2": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                },
+                "yukselme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                168
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                480,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 µF",
+                    "unit": "F",
+                    "value": 1e-06
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 90
+        },
+        {
+            "id": "c4",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                576,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c8",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 20,
+    "junctions": [
+        [
+            480,
+            168
+        ],
+        [
+            576,
+            168
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            480,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Temel devreler",
+        "purpose": "5 V basamağa kondansatör geriliminin verdiği üstel cevabı izleyin, zaman sabitini grafikten okuyun.",
+        "steps": [
+            "F5 ile çözün. V(OUT) son değeri 5 · 10 / 11 ≈ 4,55 V olur.",
+            "Zaman sabiti τ = (R1 ∥ R2) · C1 ≈ 0,91 ms. Grafik > Ölçüm imleçleri ile gerilimin 2,87 V olduğu anı bulun.",
+            "C1 değerini 2µ yapın. Eğri yavaşlar, τ iki katına çıkar.",
+            "R1 değerini 2k yapın. Hem τ hem son değer değişir, nedenini R2 ile açıklayın."
+        ],
+        "topic": "Kondansatör şarjı ve zaman sabiti"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c5",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c6",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                648,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+        {
+            "id": "c7",
+            "libraryId": "probe",
+            "mirrored": false,
+            "position": [
+                528,
+                168
+            ],
+            "properties": {
+            },
+            "refdes": "P1",
+            "rotation": 0
+        }
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "RC basamak cevabı",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w9",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    336,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    408,
+                    168
+                ],
+                [
+                    480,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    528,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    528,
+                    168
+                ],
+                [
+                    576,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    648,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    480,
+                    168
+                ],
+                [
+                    480,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    576,
+                    168
+                ],
+                [
+                    576,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    480,
+                    312
+                ],
+                [
+                    576,
+                    312
+                ],
+                [
+                    576,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    480,
+                    276
+                ],
+                [
+                    480,
+                    312
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,317 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.02,
+            "stop": 5
+        },
+        "type": "dc",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                264,
+                264
+            ],
+            "properties": {
+                "deger": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                264,
+                300
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "pmos",
+            "mirrored": false,
+            "position": [
+                432,
+                180
+            ],
+            "properties": {
+                "l": {
+                    "display": "1 µm",
+                    "unit": "m",
+                    "value": 1e-06
+                },
+                "model": {
+                    "text": "EDU_PMOS"
+                },
+                "w": {
+                    "display": "100 µm",
+                    "unit": "m",
+                    "value": 1e-04
+                }
+            },
+            "refdes": "M1",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "nmos",
+            "mirrored": false,
+            "position": [
+                432,
+                276
+            ],
+            "properties": {
+                "l": {
+                    "display": "1 µm",
+                    "unit": "m",
+                    "value": 1e-06
+                },
+                "model": {
+                    "text": "EDU_NMOS"
+                },
+                "w": {
+                    "display": "100 µm",
+                    "unit": "m",
+                    "value": 1e-04
+                }
+            },
+            "refdes": "M2",
+            "rotation": 0
+        },
+        {
+            "id": "c10",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                456,
+                144
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c11",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                456,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 14,
+    "junctions": [
+        [
+            360,
+            228
+        ],
+        [
+            456,
+            228
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Mantık kapılarının temel devresinde giriş ile çıkış arasındaki ilişkiyi çizin.",
+        "steps": [
+            "F5 ile çözün. Yatay eksen giriş, düşey eksen çıkış gerilimidir.",
+            "Çıkışın girişe eşit olduğu noktayı (anahtarlama eşiği) ölçüm imleciyle okuyun.",
+            "M1 kanal genişliğini 250µ yapın. İki transistör dengelenir ve eşik 2,5 V'a yaklaşır."
+        ],
+        "topic": "Gerilim geçiş eğrisi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                228
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c12",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                552,
+                228
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "CMOS evirici",
+    "traces": [
+        {
+            "component": "c7",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    228
+                ],
+                [
+                    360,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    396,
+                    180
+                ],
+                [
+                    360,
+                    180
+                ],
+                [
+                    360,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    360,
+                    228
+                ],
+                [
+                    360,
+                    276
+                ],
+                [
+                    396,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    456,
+                    216
+                ],
+                [
+                    456,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    456,
+                    228
+                ],
+                [
+                    456,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    456,
+                    228
+                ],
+                [
+                    552,
+                    228
+                ]
+            ]
+        }
+    ]
+}

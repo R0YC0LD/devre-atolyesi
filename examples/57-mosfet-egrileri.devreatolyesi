@@ -1,0 +1,285 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": true,
+            "source": "c1",
+            "start": 2.5,
+            "step": 0.5,
+            "stop": 4.5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "c3",
+            "start": 0,
+            "step": 0.05,
+            "stop": 10
+        },
+        "type": "dc",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                288,
+                276
+            ],
+            "properties": {
+                "deger": {
+                    "display": "3 V",
+                    "unit": "V",
+                    "value": 3
+                }
+            },
+            "refdes": "VGS",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "nguc",
+            "mirrored": false,
+            "position": [
+                432,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "2N7000"
+                }
+            },
+            "refdes": "M1",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                600,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                }
+            },
+            "refdes": "VDS",
+            "rotation": 0
+        },
+        {
+            "id": "c4",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                360
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 13,
+    "junctions": [
+        [
+            600,
+            144
+        ],
+        [
+            372,
+            360
+        ],
+        [
+            456,
+            360
+        ]
+    ],
+    "lesson": {
+        "group": "Karakteristik eğrileri",
+        "purpose": "Geçit gerilimi arttıkça kanal akımının nasıl büyüdüğünü çizin.",
+        "steps": [
+            "F5 ile çözün. Her eğri bir geçit gerilimine aittir.",
+            "Doyma bölgesinde akımın (VGS − VTH)² ile orantılı arttığını iki eğriyi oranlayarak sınayın."
+        ],
+        "topic": "ID-VDS eğri ailesi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c5",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                672,
+                144
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "MOSFET çıkış eğrileri",
+    "traces": [
+        {
+            "component": "c2",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w6",
+            "points": [
+                [
+                    288,
+                    240
+                ],
+                [
+                    396,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    456,
+                    204
+                ],
+                [
+                    456,
+                    144
+                ],
+                [
+                    600,
+                    144
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    600,
+                    144
+                ],
+                [
+                    672,
+                    144
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    600,
+                    144
+                ],
+                [
+                    600,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    288,
+                    312
+                ],
+                [
+                    288,
+                    360
+                ],
+                [
+                    372,
+                    360
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    372,
+                    360
+                ],
+                [
+                    456,
+                    360
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    456,
+                    360
+                ],
+                [
+                    600,
+                    360
+                ],
+                [
+                    600,
+                    276
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    456,
+                    276
+                ],
+                [
+                    456,
+                    360
+                ]
+            ]
+        }
+    ]
+}

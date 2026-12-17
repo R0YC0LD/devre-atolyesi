@@ -1,0 +1,455 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 2e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.03
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "100 Hz",
+                    "unit": "Hz",
+                    "value": 100
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "1 V",
+                    "unit": "V",
+                    "value": 1
+                },
+                "ofset": {
+                    "display": "14 V",
+                    "unit": "V",
+                    "value": 14
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c6",
+            "libraryId": "ayarli",
+            "mirrored": false,
+            "position": [
+                408,
+                168
+            ],
+            "properties": {
+                "model": {
+                    "text": "LM317"
+                }
+            },
+            "refdes": "U1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                480,
+                216
+            ],
+            "properties": {
+                "deger": {
+                    "display": "240 Ω",
+                    "unit": "ohm",
+                    "value": 240
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c10",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                408,
+                264
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1,2 kΩ",
+                    "unit": "ohm",
+                    "value": 1200
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c16",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                600,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 Ω",
+                    "unit": "ohm",
+                    "value": 100
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c18",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                372,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 24,
+    "junctions": [
+        [
+            516,
+            168
+        ],
+        [
+            600,
+            168
+        ],
+        [
+            408,
+            216
+        ],
+        [
+            372,
+            312
+        ],
+        [
+            408,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Regülatörler",
+        "purpose": "1,25 V'luk iç referanstan istenen çıkış gerilimini elde edin.",
+        "steps": [
+            "F5 ile çözün. OUT = 1,25 · (1 + R2 / R1) + 50 µA · R2 ≈ 7,56 V olur.",
+            "R2 değerini 2k yapın ve yeni çıkışı hesaplayın.",
+            "R1 uçları arasındaki gerilimin her zaman 1,25 V olduğunu multimetreyle doğrulayın."
+        ],
+        "topic": "Çıkışın iki dirençle belirlenmesi"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c2",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c19",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                660,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "LM317 ile ayarlı regülatör",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c16",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w3",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w4",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    372,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w5",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    372,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    408,
+                    204
+                ],
+                [
+                    408,
+                    216
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    408,
+                    216
+                ],
+                [
+                    444,
+                    216
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    516,
+                    216
+                ],
+                [
+                    516,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    408,
+                    216
+                ],
+                [
+                    408,
+                    228
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    408,
+                    300
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    444,
+                    168
+                ],
+                [
+                    516,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    516,
+                    168
+                ],
+                [
+                    600,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    600,
+                    168
+                ],
+                [
+                    600,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    600,
+                    276
+                ],
+                [
+                    600,
+                    312
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w23",
+            "points": [
+                [
+                    372,
+                    312
+                ],
+                [
+                    408,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    600,
+                    168
+                ],
+                [
+                    660,
+                    168
+                ]
+            ]
+        }
+    ]
+}

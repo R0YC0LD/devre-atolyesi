@@ -1,0 +1,353 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "op",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "npn",
+            "mirrored": true,
+            "position": [
+                408,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "2N3904"
+                }
+            },
+            "refdes": "Q1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "npn",
+            "mirrored": false,
+            "position": [
+                528,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "2N3904"
+                }
+            },
+            "refdes": "Q2",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                384,
+                144
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 kΩ",
+                    "unit": "ohm",
+                    "value": 10000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c4",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                552,
+                144
+            ],
+            "properties": {
+                "deger": {
+                    "display": "4,7 kΩ",
+                    "unit": "ohm",
+                    "value": 4700
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c10",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                384,
+                108
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c11",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                552,
+                108
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c12",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                384,
+                276
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c13",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                552,
+                276
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 17,
+    "junctions": [
+        [
+            384,
+            192
+        ],
+        [
+            552,
+            192
+        ],
+        [
+            468,
+            240
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Referans akımının çıkış koluna kopyalandığını ölçün.",
+        "steps": [
+            "F5 ile çözün. Referans akımı (12 − VBE) / R1 ≈ 1,13 mA'dir, çıkış akımını bununla karşılaştırın.",
+            "RL değerini 1k ve 8k yapın. Akım az değişir, farkın nedeni Early etkisidir.",
+            "RL değerini 15k yapın. Q2 doymaya girer ve ayna çalışmaz."
+        ],
+        "topic": "Eşlenmiş transistörlerle akım kopyalama"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c14",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                624,
+                192
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Akım aynası",
+    "traces": [
+        {
+            "component": "c4",
+            "kind": "voltage",
+            "pin": 1
+        }
+    ],
+    "wires": [
+        {
+            "id": "w5",
+            "points": [
+                [
+                    444,
+                    240
+                ],
+                [
+                    468,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    468,
+                    240
+                ],
+                [
+                    492,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    384,
+                    180
+                ],
+                [
+                    384,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    384,
+                    192
+                ],
+                [
+                    384,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w7",
+            "points": [
+                [
+                    384,
+                    192
+                ],
+                [
+                    468,
+                    192
+                ],
+                [
+                    468,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w8",
+            "points": [
+                [
+                    552,
+                    180
+                ],
+                [
+                    552,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    552,
+                    192
+                ],
+                [
+                    552,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    552,
+                    192
+                ],
+                [
+                    624,
+                    192
+                ]
+            ]
+        }
+    ]
+}

@@ -1,0 +1,581 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 5e-06
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.005
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                192,
+                276
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "1 kHz",
+                    "unit": "Hz",
+                    "value": 1000
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "50 mV",
+                    "unit": "V",
+                    "value": 0.05
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                192,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                288,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "10 µF",
+                    "unit": "F",
+                    "value": 1e-05
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C1",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "njf",
+            "mirrored": false,
+            "position": [
+                432,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "2N5457"
+                }
+            },
+            "refdes": "J1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                360,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 MΩ",
+                    "unit": "ohm",
+                    "value": 1000000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RG",
+            "rotation": 90
+        },
+        {
+            "id": "c9",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                456,
+                156
+            ],
+            "properties": {
+                "deger": {
+                    "display": "5,6 kΩ",
+                    "unit": "ohm",
+                    "value": 5600
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RD",
+            "rotation": 90
+        },
+        {
+            "id": "c10",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                456,
+                324
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RS",
+            "rotation": 90
+        },
+        {
+            "id": "c11",
+            "libraryId": "ecap",
+            "mirrored": false,
+            "position": [
+                528,
+                324
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 µF",
+                    "unit": "F",
+                    "value": 1e-04
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "CS",
+            "rotation": 90
+        },
+        {
+            "id": "c12",
+            "libraryId": "cap",
+            "mirrored": false,
+            "position": [
+                540,
+                192
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 µF",
+                    "unit": "F",
+                    "value": 1e-06
+                },
+                "ic": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "C2",
+            "rotation": 0
+        },
+        {
+            "id": "c13",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                624,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 kΩ",
+                    "unit": "ohm",
+                    "value": 100000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RL",
+            "rotation": 90
+        },
+        {
+            "id": "c21",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                456,
+                120
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "15 V",
+                    "unit": "V",
+                    "value": 15
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        },
+        {
+            "id": "c22",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                360,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c23",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                456,
+                360
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c24",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                528,
+                360
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c25",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                624,
+                276
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 28,
+    "junctions": [
+        [
+            456,
+            192
+        ],
+        [
+            624,
+            192
+        ],
+        [
+            360,
+            240
+        ],
+        [
+            456,
+            288
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Kaynak direncinin JFET'i negatif geçit gerilimiyle nasıl kutupladığını görün.",
+        "steps": [
+            "F5 ile çözün. Çıkış ters fazlıdır ve girişten yaklaşık 10 kat büyüktür.",
+            "Çalışma noktası analizine geçip VGS ve ID değerlerini okuyun, Shockley bağıntısıyla karşılaştırın.",
+            "CS elemanını silin. Kazanç düşer, nedenini açıklayın."
+        ],
+        "topic": "Kendinden kutuplama"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                192,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c26",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                672,
+                192
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "JFET'li ortak kaynaklı yükselteç",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c13",
+            "kind": "voltage",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w4",
+            "points": [
+                [
+                    192,
+                    240
+                ],
+                [
+                    252,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    324,
+                    240
+                ],
+                [
+                    360,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w27",
+            "points": [
+                [
+                    360,
+                    240
+                ],
+                [
+                    396,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    360,
+                    240
+                ],
+                [
+                    360,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    456,
+                    192
+                ],
+                [
+                    456,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    456,
+                    192
+                ],
+                [
+                    504,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    576,
+                    192
+                ],
+                [
+                    624,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w28",
+            "points": [
+                [
+                    624,
+                    192
+                ],
+                [
+                    672,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    624,
+                    192
+                ],
+                [
+                    624,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    456,
+                    276
+                ],
+                [
+                    456,
+                    288
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    456,
+                    288
+                ],
+                [
+                    528,
+                    288
+                ]
+            ]
+        }
+    ]
+}

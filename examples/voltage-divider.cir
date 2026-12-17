@@ -1,0 +1,7 @@
+* Devre Atolyesi - DC voltage divider
+* Expected: V(out) = 6 V for two 10 kohm resistors and 12 V source.
+V1 in 0 DC 12
+R1 in out 10k
+R2 out 0 10k
+.op
+.end

@@ -1,0 +1,342 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.02
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vpulse",
+            "mirrored": false,
+            "position": [
+                240,
+                324
+            ],
+            "properties": {
+                "dusme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                },
+                "gecikme": {
+                    "display": "1 ms",
+                    "unit": "s",
+                    "value": 0.001
+                },
+                "genislik": {
+                    "display": "5 ms",
+                    "unit": "s",
+                    "value": 0.005
+                },
+                "periyot": {
+                    "display": "10 ms",
+                    "unit": "s",
+                    "value": 0.01
+                },
+                "v1": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                },
+                "v2": {
+                    "display": "5 V",
+                    "unit": "V",
+                    "value": 5
+                },
+                "yukselme": {
+                    "display": "1 µs",
+                    "unit": "s",
+                    "value": 1e-06
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                240,
+                360
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c5",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                336,
+                288
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 0
+        },
+        {
+            "id": "c7",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                456,
+                324
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "darln",
+            "mirrored": false,
+            "position": [
+                432,
+                288
+            ],
+            "properties": {
+                "model": {
+                    "text": "TIP120"
+                }
+            },
+            "refdes": "Q1",
+            "rotation": 0
+        },
+        {
+            "id": "c9",
+            "libraryId": "lamba",
+            "mirrored": false,
+            "position": [
+                456,
+                192
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                },
+                "guc": {
+                    "display": "10 W",
+                    "unit": "W",
+                    "value": 10
+                }
+            },
+            "refdes": "LA1",
+            "rotation": 90
+        },
+        {
+            "id": "c12",
+            "libraryId": "besleme",
+            "mirrored": false,
+            "position": [
+                456,
+                156
+            ],
+            "properties": {
+                "gerilim": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "V2",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 14,
+    "junctions": [
+        [
+            456,
+            240
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Birkaç mA'lik baz akımıyla 1 A'e yakın yük akımını anahtarlayın.",
+        "steps": [
+            "F5 ile çözün. Lamba akımını ve baz akımını ölçüm tablosundan okuyup oranlayın.",
+            "Doymadaki VCE değerini okuyun. Darlington'da tek transistörden büyüktür, yaklaşık 0,8 V.",
+            "Q1 yerine 2N3904 koyun ve lambanın neden tam yanmadığını açıklayın."
+        ],
+        "topic": "Yüksek akım kazancı"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c3",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                240,
+                288
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c13",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                552,
+                240
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Darlington ile lamba sürme",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c9",
+            "kind": "voltage",
+            "pin": 1
+        },
+        {
+            "component": "c9",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w4",
+            "points": [
+                [
+                    240,
+                    288
+                ],
+                [
+                    300,
+                    288
+                ]
+            ]
+        },
+        {
+            "id": "w6",
+            "points": [
+                [
+                    372,
+                    288
+                ],
+                [
+                    396,
+                    288
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    456,
+                    228
+                ],
+                [
+                    456,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    456,
+                    240
+                ],
+                [
+                    456,
+                    252
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    456,
+                    240
+                ],
+                [
+                    552,
+                    240
+                ]
+            ]
+        }
+    ]
+}

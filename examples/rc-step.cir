@@ -1,0 +1,8 @@
+* Devre Atolyesi - RC step response
+* tau = R*C = 1 ms. Observe V(out) during charging.
+V1 in 0 PULSE(0 5 0 1u 1u 20m 40m)
+R1 in out 1k
+C1 out 0 1u IC=0
+R2 out 0 10k
+.tran 10u 12m 0 10u
+.end

@@ -1,0 +1,333 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-04
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.06
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "tran",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vsin",
+            "mirrored": false,
+            "position": [
+                264,
+                240
+            ],
+            "properties": {
+                "frekans": {
+                    "display": "50 Hz",
+                    "unit": "Hz",
+                    "value": 50
+                },
+                "gecikme": {
+                    "display": "0 s",
+                    "unit": "s",
+                    "value": 0
+                },
+                "genlik": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                },
+                "ofset": {
+                    "display": "0 V",
+                    "unit": "V",
+                    "value": 0
+                }
+            },
+            "refdes": "V1",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "diode",
+            "mirrored": false,
+            "position": [
+                384,
+                168
+            ],
+            "properties": {
+                "model": {
+                    "text": "DEDU"
+                }
+            },
+            "refdes": "D1",
+            "rotation": 0
+        },
+        {
+            "id": "c3",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                516,
+                240
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c7",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                384,
+                312
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 15,
+    "junctions": [
+        [
+            516,
+            168
+        ],
+        [
+            384,
+            312
+        ]
+    ],
+    "lesson": {
+        "group": "Doğrultucular",
+        "purpose": "50 Hz sinüsün yalnız pozitif yarım dalgalarının yüke geçtiğini ve diyot gerilim düşümünü gözleyin.",
+        "steps": [
+            "F5 ile çözün. V(OUT) negatif yarım dalgalarda sıfıra yakın kalır.",
+            "Ölçüm imleçlerini açıp 5 ms anındaki V(IN) ile V(OUT) farkını okuyun. Bu fark diyot düşümüdür.",
+            "Multimetreyi AC V moduna alın. Aralığı 20 ms ile 60 ms arasında seçip RMS değerini okuyun.",
+            "OUT ile toprak arasına 100µ kondansatör ekleyin ve dalgalanmanın azaldığını izleyin."
+        ],
+        "topic": "Diyot iletim eşiği ve doğrultma"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c4",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                264,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "IN"
+                }
+            },
+            "refdes": "",
+            "rotation": 180
+        },
+        {
+            "id": "c5",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                624,
+                168
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+        {
+            "id": "c6",
+            "libraryId": "probe",
+            "mirrored": false,
+            "position": [
+                468,
+                168
+            ],
+            "properties": {
+            },
+            "refdes": "P1",
+            "rotation": 0
+        }
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Yarım dalga doğrultucu",
+    "traces": [
+        {
+            "component": "c1",
+            "kind": "voltage",
+            "pin": 0
+        },
+        {
+            "component": "c3",
+            "kind": "current",
+            "pin": 0
+        }
+    ],
+    "wires": [
+        {
+            "id": "w8",
+            "points": [
+                [
+                    264,
+                    204
+                ],
+                [
+                    264,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    264,
+                    168
+                ],
+                [
+                    348,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w9",
+            "points": [
+                [
+                    420,
+                    168
+                ],
+                [
+                    468,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    468,
+                    168
+                ],
+                [
+                    516,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    516,
+                    168
+                ],
+                [
+                    624,
+                    168
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    516,
+                    168
+                ],
+                [
+                    516,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    264,
+                    276
+                ],
+                [
+                    264,
+                    312
+                ],
+                [
+                    384,
+                    312
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    384,
+                    312
+                ],
+                [
+                    516,
+                    312
+                ],
+                [
+                    516,
+                    276
+                ]
+            ]
+        }
+    ]
+}

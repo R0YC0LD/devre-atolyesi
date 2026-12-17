@@ -1,0 +1,443 @@
+{
+    "analysis": {
+        "ac": {
+            "pointsPerDecade": 50,
+            "source": "",
+            "start": 10,
+            "stop": 1000000
+        },
+        "family": {
+            "enabled": false,
+            "source": "",
+            "start": 0,
+            "step": 1,
+            "stop": 5
+        },
+        "loadLine": {
+            "enabled": false,
+            "resistance": 1000,
+            "voltage": 5
+        },
+        "maxStep": {
+            "unit": "s",
+            "value": 1e-05
+        },
+        "stopTime": {
+            "unit": "s",
+            "value": 0.01
+        },
+        "sweep": {
+            "source": "",
+            "start": 0,
+            "step": 0.05,
+            "stop": 5
+        },
+        "type": "op",
+        "useInitialConditions": false
+    },
+    "applicationVersion": "1.2.0",
+    "components": [
+        {
+            "id": "c1",
+            "libraryId": "vdc",
+            "mirrored": false,
+            "position": [
+                240,
+                252
+            ],
+            "properties": {
+                "deger": {
+                    "display": "12 V",
+                    "unit": "V",
+                    "value": 12
+                }
+            },
+            "refdes": "VCC",
+            "rotation": 0
+        },
+        {
+            "id": "c2",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                156
+            ],
+            "properties": {
+                "deger": {
+                    "display": "100 kΩ",
+                    "unit": "ohm",
+                    "value": 100000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R1",
+            "rotation": 90
+        },
+        {
+            "id": "c3",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                372,
+                324
+            ],
+            "properties": {
+                "deger": {
+                    "display": "18 kΩ",
+                    "unit": "ohm",
+                    "value": 18000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "R2",
+            "rotation": 90
+        },
+        {
+            "id": "c4",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                528,
+                144
+            ],
+            "properties": {
+                "deger": {
+                    "display": "4,7 kΩ",
+                    "unit": "ohm",
+                    "value": 4700
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RC",
+            "rotation": 90
+        },
+        {
+            "id": "c5",
+            "libraryId": "res",
+            "mirrored": false,
+            "position": [
+                528,
+                336
+            ],
+            "properties": {
+                "deger": {
+                    "display": "1 kΩ",
+                    "unit": "ohm",
+                    "value": 1000
+                },
+                "tolerans": {
+                    "display": "5 %",
+                    "unit": "%",
+                    "value": 5
+                }
+            },
+            "refdes": "RE",
+            "rotation": 90
+        },
+        {
+            "id": "c6",
+            "libraryId": "npn",
+            "mirrored": false,
+            "position": [
+                504,
+                240
+            ],
+            "properties": {
+                "model": {
+                    "text": "EDU_NPN"
+                }
+            },
+            "refdes": "Q1",
+            "rotation": 0
+        },
+        {
+            "id": "c8",
+            "libraryId": "gnd",
+            "mirrored": false,
+            "position": [
+                240,
+                396
+            ],
+            "properties": {
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "idCounter": 22,
+    "junctions": [
+        [
+            372,
+            96
+        ],
+        [
+            528,
+            192
+        ],
+        [
+            372,
+            240
+        ],
+        [
+            240,
+            396
+        ],
+        [
+            372,
+            396
+        ]
+    ],
+    "lesson": {
+        "group": "Transistör devreleri",
+        "purpose": "Baz bölücüsünün baz, emiter ve kolektör gerilimlerini nasıl belirlediğini çalışma noktası üzerinden okuyun.",
+        "steps": [
+            "F5 ile çözün. Kolektör (OUT) yaklaşık 7,2 V, baz 1,68 V, emiter 1,03 V olur.",
+            "Baz emiter farkını hesaplayın. İletimdeki silisyum eklem için beklenen değer 0,6 ile 0,7 V arasıdır.",
+            "R2 değerini 27k yapın. Kolektör akımı artar, kolektör gerilimi düşer.",
+            "R2 değerini 47k yapın. Kolektör ve emiter gerilimleri yaklaşırsa transistör doymaya girmiştir.",
+            "Model genel amaçlıdır, belirli bir 2N2222 parçasını temsil etmez."
+        ],
+        "topic": "Transistörün DC çalışma noktası"
+    },
+    "librarySources": [
+    ],
+    "netLabels": [
+        {
+            "id": "c7",
+            "libraryId": "netlabel",
+            "mirrored": false,
+            "position": [
+                612,
+                192
+            ],
+            "properties": {
+                "ad": {
+                    "text": "OUT"
+                }
+            },
+            "refdes": "",
+            "rotation": 0
+        }
+    ],
+    "probes": [
+    ],
+    "schemaVersion": 2,
+    "sheets": [
+        {
+            "id": "sheet1",
+            "name": "Şema 1"
+        }
+    ],
+    "title": "Ortak emiter kutuplama",
+    "traces": [
+    ],
+    "wires": [
+        {
+            "id": "w9",
+            "points": [
+                [
+                    240,
+                    216
+                ],
+                [
+                    240,
+                    96
+                ],
+                [
+                    372,
+                    96
+                ]
+            ]
+        },
+        {
+            "id": "w18",
+            "points": [
+                [
+                    372,
+                    96
+                ],
+                [
+                    528,
+                    96
+                ],
+                [
+                    528,
+                    108
+                ]
+            ]
+        },
+        {
+            "id": "w10",
+            "points": [
+                [
+                    372,
+                    96
+                ],
+                [
+                    372,
+                    120
+                ]
+            ]
+        },
+        {
+            "id": "w11",
+            "points": [
+                [
+                    372,
+                    192
+                ],
+                [
+                    372,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w19",
+            "points": [
+                [
+                    372,
+                    240
+                ],
+                [
+                    372,
+                    288
+                ]
+            ]
+        },
+        {
+            "id": "w12",
+            "points": [
+                [
+                    372,
+                    240
+                ],
+                [
+                    468,
+                    240
+                ]
+            ]
+        },
+        {
+            "id": "w13",
+            "points": [
+                [
+                    528,
+                    180
+                ],
+                [
+                    528,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w20",
+            "points": [
+                [
+                    528,
+                    192
+                ],
+                [
+                    528,
+                    204
+                ]
+            ]
+        },
+        {
+            "id": "w14",
+            "points": [
+                [
+                    528,
+                    192
+                ],
+                [
+                    612,
+                    192
+                ]
+            ]
+        },
+        {
+            "id": "w15",
+            "points": [
+                [
+                    528,
+                    276
+                ],
+                [
+                    528,
+                    300
+                ]
+            ]
+        },
+        {
+            "id": "w16",
+            "points": [
+                [
+                    240,
+                    288
+                ],
+                [
+                    240,
+                    396
+                ]
+            ]
+        },
+        {
+            "id": "w21",
+            "points": [
+                [
+                    240,
+                    396
+                ],
+                [
+                    372,
+                    396
+                ]
+            ]
+        },
+        {
+            "id": "w22",
+            "points": [
+                [
+                    372,
+                    396
+                ],
+                [
+                    528,
+                    396
+                ],
+                [
+                    528,
+                    372
+                ]
+            ]
+        },
+        {
+            "id": "w17",
+            "points": [
+                [
+                    372,
+                    360
+                ],
+                [
+                    372,
+                    396
+                ]
+            ]
+        }
+    ]
+}
