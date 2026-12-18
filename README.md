@@ -2,6 +2,8 @@
 
 **Elektronik 1 dersi proje ödevi.** Marmara Üniversitesi, Elektrik-Elektronik Mühendisliği, 3. dönem.
 
+Hazırlayan: **Onur Teryakioğlu**
+
 Windows'ta çalışan Türkçe devre çizim ve simülasyon programı. Devreyi çizersiniz, program ngspice ile çözer, gerilim ve akımları şemada, grafikte ve multimetrede gösterir. İnternet gerekmez.
 
 <a href="https://github.com/R0YC0LD/devre-atolyesi/releases/latest/download/DevreAtolyesi.zip"><img src="docs/gorseller/indir.svg" alt="Windows için indir" width="340"></a>
