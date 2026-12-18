@@ -95,6 +95,7 @@ QString modelTypeOf(const PartDef& def);
 QString sweepSource(const Document& doc);
 // Model adına veya zener parça numarasına göre. Kayıt yoksa nullptr.
 const VeriSayfasi* veriSayfasi(const QString& parca);
+int veriSayfasiSayisi();
 QString familySource(const Document& doc);
 QString sourceUnit(const Document& doc, const QString& componentId);
 QVector<Component> sources(const Document& doc);

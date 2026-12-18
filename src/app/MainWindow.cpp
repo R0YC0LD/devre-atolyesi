@@ -184,8 +184,18 @@ void MainWindow::buildActions()
     add("sekmekapat", [this] { closePage(tabs_->currentIndex()); });
     add("cikis", [this] { close(); });
 
-    add("gerial", [this] { session()->undoStack().undo(); });
-    add("yinele", [this] { session()->undoStack().redo(); });
+    add("gerial", [this] {
+        QUndoStack& u = session()->undoStack();
+        const QString what = u.undoText();
+        u.undo();
+        if (!what.isEmpty()) message_->setText(QStringLiteral("Geri alındı: ") + what);
+    });
+    add("yinele", [this] {
+        QUndoStack& u = session()->undoStack();
+        const QString what = u.redoText();
+        u.redo();
+        if (!what.isEmpty()) message_->setText(QStringLiteral("Yinelendi: ") + what);
+    });
     add("sil", [this] { view()->deleteSelected(); });
     add("dondur", [this] { view()->rotateSelected(); });
     add("aynala", [this] { view()->mirrorSelected(); });
@@ -487,8 +497,7 @@ MainWindow::Page& MainWindow::addPage(const Document& doc, const QString& path)
     // documentChanged geri alma yığını güncellenmeden gelir, düğme durumları bu yüzden ayrıca yenilenir.
     auto undoChanged = [this, s] {
         if (closing_ || s != session()) return;
-        action("gerial")->setEnabled(s->undoStack().canUndo());
-        action("yinele")->setEnabled(s->undoStack().canRedo());
+        refreshUndo();
         refreshTitles();
     };
     connect(&s->undoStack(), &QUndoStack::indexChanged, v, undoChanged);
@@ -582,12 +591,25 @@ void MainWindow::currentChanged()
     refreshToolState();
 }
 
+// Menüde neyin geri alınacağı yazar: "Geri al: R1 değerini değiştir".
+void MainWindow::refreshUndo()
+{
+    const QUndoStack& u = session()->undoStack();
+    const QPair<const char*, QString> items[] = {{"gerial", u.undoText()}, {"yinele", u.redoText()}};
+    for (const auto& [key, what] : items) {
+        QAction* a = action(key);
+        const QString base = QString::fromUtf16(Metin::komut(key).ad);
+        a->setEnabled(key == items[0].first ? u.canUndo() : u.canRedo());
+        a->setText(what.isEmpty() ? base : QStringLiteral("%1: %2").arg(base, what));
+        a->setToolTip(QStringLiteral("%1 (%2)").arg(a->text(), QLatin1String(Metin::komut(key).kisayol)));
+    }
+}
+
 void MainWindow::refresh()
 {
     Session* s = session();
     const Session::SimState state = s->state();
-    action("gerial")->setEnabled(s->undoStack().canUndo());
-    action("yinele")->setEnabled(s->undoStack().canRedo());
+    refreshUndo();
     action("durdur")->setEnabled(state == Session::Running);
     action("calistir")->setEnabled(state != Session::Running);
     analysis_->setCurrentIndex(s->doc().analysis.type);

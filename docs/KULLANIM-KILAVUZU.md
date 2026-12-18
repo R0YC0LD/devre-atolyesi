@@ -2,7 +2,7 @@
 
 ## Başlamak
 
-`DevreAtolyesi.exe` dosyasını çalıştırın. Kurulum ve internet gerekmez. Klasördeki dosyaları birbirinden ayırmayın. Açılış ekranı 10 saniye sürer, tıklayarak veya Esc ile geçebilirsiniz. İlk pencerede boş devre, örnek veya son projeyi seçin.
+`DevreAtolyesi.exe` dosyasını çalıştırın. Kurulum ve internet gerekmez. Klasördeki dosyaları birbirinden ayırmayın. Açılış ekranı bütün ekranı kaplar ve 10 saniye sürer. Bu sırada ayarlar, kütüphane, modeller ve hazır devreler okunur, çözücü küçük bir devreyle denenir; her adımın sonucu ve süresi "Başlatma kaydı" kutusunda yazar. Çözücü denemesi başarısız olursa orada kırmızıyla görünür. Tıklayarak veya Esc ile geçebilirsiniz. İlk pencerede boş devre, örnek veya son projeyi seçin.
 
 ## Devre çizmek
 

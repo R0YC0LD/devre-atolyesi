@@ -8,7 +8,9 @@ Windows'ta çalışan Türkçe devre çizim ve simülasyon programı. Devreyi ç
 
 Zip dosyasını bir klasöre çıkarın ve `DevreAtolyesi.exe` dosyasını çalıştırın. Kurulum yoktur. Program dijital imza taşımadığı için Windows ilk açılışta "bilinmeyen yayımcı" uyarısı verebilir.
 
-![Açılış ekranı: Elektronik 1 Proje Ödevi](docs/gorseller/acilis.png)
+![Açılış ekranı: başlatma kaydı ve proje künyesi](docs/gorseller/acilis.png)
+
+Açılış ekranında program kütüphaneyi, modelleri ve hazır devreleri okur, çözücüyü küçük bir devreyle dener. Her adımın sonucu ve süresi sağdaki kayıtta yazar; bir şey eksikse orada kırmızıyla görünür.
 
 ## Ana pencere
 
@@ -17,6 +19,8 @@ Zip dosyasını bir klasöre çıkarın ve `DevreAtolyesi.exe` dosyasını çal�
 ## İlk devre
 
 ![Köprü doğrultucunun adım adım çizilip çözülmesi](docs/gorseller/kurulum.gif)
+
+Boş şemada bu adımlar tuvalin ortasında da yazar.
 
 1. Soldaki **Bileşenler** listesinden elemana, sonra tuvalde koyacağınız yere tıklayın. Yerleştirirken `R` döndürür.
 2. Elemanın boş ucuna basın, başka bir uca sürükleyip bırakın. Tel çekilir.
@@ -96,6 +100,7 @@ Bir eleman seçip alttaki "Hesap" sekmesini açın. Her satırda formül, değer
 | `P`, `Shift+P` | Net gerilimini, iki nokta arası gerilimi grafiğe ekle |
 | `R` | Döndür |
 | `E` | Değeri düzenle |
+| `Ctrl+Z`, `Ctrl+Y` | Geri al, yinele. Menüde neyin geri alınacağı yazar |
 | `F9`, `K` | Değer tara, eğrileri sakla |
 | `C` | Grafik imleçleri |
 | `Ctrl+P` | Deney raporu |

@@ -1,5 +1,13 @@
 # Sürüm notları
 
+## 1.4.0, 18 Aralık 2026
+
+- Açılış ekranı bütün ekranı kaplar. Yükleme adımları gerçekten çalışır: ayarlar, bileşen kütüphanesi, SPICE modelleri, hazır devreler, çözücünün küçük bir gerilim bölücüyle denenmesi ve ana pencerenin kurulması. Her adımın sonucu ve süresi yazılır, hata varsa kırmızı görünür.
+- Düğmeler, açılır listeler, sekmeler ve panel başlıkları hafif kabartmalı. Basılı ve seçili durumlar içe göçük çizilir. Paneller, üst şerit ve durum çubuğunda ince kâğıt dokusu var. Şema tuvali düz kaldı.
+- Boş şemada ilk adımları anlatan not görünür.
+- Geri al ve Yinele komutları neyi geri alacaklarını yazar ("Geri al: Değer değiştir"); geri alınca durum çubuğunda bildirilir.
+- Program ilk açılışta ekranı kaplayacak büyüklükte açılır, sonra bırakılan boyut korunur.
+
 ## 1.3.0, 18 Aralık 2026
 
 - Alt bölmede yeni "Hesap" sekmesi. Seçili elemanın uç gerilimleri, akımları ve gücü formülüyle, değerlerin yerine konduğu haliyle ve sonucuyla yazılır. Formülün sonucu simülatörün bulduğu değerle yan yana gösterilir, fark yüzde olarak yazılır.

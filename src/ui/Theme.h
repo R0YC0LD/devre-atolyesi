@@ -13,6 +13,11 @@ struct Theme {
     QColor success, warning, error;
     QColor instrumentFace, instrumentReadout, instrumentMuted;
     QColor titlebar, titlebarText, accent, accentText;
+    // Kabartma: dolgu üstten alta iki renk, ışık üst kenardan gelir.
+    QColor raisedTop, raisedBottom, hoverTop, hoverBottom, sunkenTop, sunkenBottom, onTop, onBottom;
+    QColor edgeLight, edgeDark, edgeDarkHover, edgeSunken;
+    QColor accentTop, accentBottom, accentEdge;
+    QColor tabTop, tabBottom;
     bool dark = false;
 
     static const Theme& current();

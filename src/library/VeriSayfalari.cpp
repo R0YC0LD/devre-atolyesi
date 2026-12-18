@@ -196,10 +196,17 @@ QVector<VeriSayfasi> kur()
 
 namespace Library {
 
+static const QVector<VeriSayfasi>& tablo()
+{
+    static const QVector<VeriSayfasi> t = kur();
+    return t;
+}
+
+int veriSayfasiSayisi() { return int(tablo().size()); }
+
 const VeriSayfasi* veriSayfasi(const QString& parca)
 {
-    static const QVector<VeriSayfasi> tablo = kur();
-    for (const VeriSayfasi& v : tablo)
+    for (const VeriSayfasi& v : tablo())
         if (v.parca.compare(parca, Qt::CaseInsensitive) == 0) return &v;
     return nullptr;
 }

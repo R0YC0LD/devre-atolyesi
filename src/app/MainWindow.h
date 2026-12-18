@@ -63,6 +63,7 @@ private:
     Page& addPage(const Document& doc, const QString& path);
     void currentChanged();
     void refresh();
+    void refreshUndo();
     void refreshTitles();
     void refreshToolState();
     void refreshWidth();

@@ -2,5 +2,5 @@
   <rect x="1" y="1" width="338" height="66" rx="4" fill="#285F60" stroke="#1D4748" stroke-width="2"/>
   <path d="M34 17v22M24 30l10 10 10-10M21 49h26" fill="none" stroke="#F1F0DF" stroke-width="3" stroke-linecap="square"/>
   <text x="68" y="31" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F1F0DF">Windows için indir</text>
-  <text x="68" y="51" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#C9D8CB">Sürüm 1.2.0, 64 bit, 29 MB zip</text>
+  <text x="68" y="51" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#C9D8CB">Sürüm 1.4.0, 64 bit, 29 MB zip</text>
 </svg>

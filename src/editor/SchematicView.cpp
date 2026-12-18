@@ -832,6 +832,34 @@ void SchematicView::drawBackground(QPainter* p, const QRectF& rect)
 void SchematicView::drawForeground(QPainter* p, const QRectF&)
 {
     const Theme& t = Theme::current();
+    if (session_->doc().components.isEmpty() && tool_ != Place) {
+        // Boş tuvalde ilk adımlar: kullanıcı nereden başlayacağını aramasın.
+        p->save();
+        p->resetTransform();
+        const QStringList satirlar{QStringLiteral("1.  Soldaki Bileşenler listesinden bir elemanı tuvale sürükleyin."),
+                                   QStringLiteral("2.  Pinin boş ucundan sürükleyerek tel çekin (W)."),
+                                   QStringLiteral("3.  Bir toprak ekleyin, sonra F5 ile çözün."),
+                                   QStringLiteral("Hazır bir devreyle başlamak için soldaki Hazır devreler sekmesine geçin.")};
+        const QFont baslik = Theme::uiFont(15, QFont::DemiBold), govde = Theme::uiFont(13);
+        const QFontMetrics fm(govde);
+        int w = 0;
+        for (const QString& s : satirlar) w = qMax(w, fm.horizontalAdvance(s));
+        const QRectF box(QPointF(0, 0), QSizeF(w + 48, 52 + satirlar.size() * 24 + 8));
+        const QRectF r = box.translated(QPointF(viewport()->width(), viewport()->height()) / 2 - box.center());
+        p->setPen(QPen(t.frame, 1));
+        p->setBrush(t.field);
+        p->drawRect(r.adjusted(0.5, 0.5, -0.5, -0.5));
+        p->fillRect(QRectF(r.left() + 1, r.top() + 1, 4, r.height() - 2), t.part);
+        p->setPen(t.ink);
+        p->setFont(baslik);
+        p->drawText(QRectF(r.left() + 24, r.top() + 14, w, 24), Qt::AlignLeft | Qt::AlignVCenter, QStringLiteral("Boş şema"));
+        p->setFont(govde);
+        for (int i = 0; i < satirlar.size(); ++i) {
+            p->setPen(i == satirlar.size() - 1 ? t.inkMuted : t.ink);
+            p->drawText(QRectF(r.left() + 24, r.top() + 48 + i * 24 + (i == satirlar.size() - 1 ? 6 : 0), w, 22), Qt::AlignLeft | Qt::AlignVCenter, satirlar[i]);
+        }
+        p->restore();
+    }
     const QPoint at = snapped(cursor_);
     if (tool_ == Place && cursorInside_) {
         Component ghost;

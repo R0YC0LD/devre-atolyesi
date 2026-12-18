@@ -13,6 +13,7 @@
 #include <QStyleFactory>
 #include <QTabBar>
 #include <QtTest/QTest>
+#include <tuple>
 
 namespace {
 
@@ -130,10 +131,21 @@ int main(int argc, char** argv)
         Rapor::yaz(w.session(), {{}, QStringLiteral("İki zener ters yönde seri olduğundan çıkış her iki yönde zener gerilimi artı bir diyot düşümünde kırpılır."),
                                  MainWindow::schematicImage(w.view()), w.bottom()->measurements()}, klasor + QStringLiteral("/rapor.pdf"));
     }
+    for (const auto& [no, ref, ad] : {std::tuple{4, "Q1", "hesap-transistor"}, std::tuple{53, "U1", "hesap-555"}}) {
+        MainWindow w;
+        ac(w, no);
+        w.resize(1440, 900);
+        w.view()->zoomToFit();
+        w.view()->setSelection({kimlik(w, ref)});
+        w.bottom()->setCurrentIndex(BottomPanel::Calc);
+        cek(w, QString::fromLatin1(ad));
+    }
     {
+        // Açılış kendi adımlarını gerçekten çalıştırır; görüntü bütün adımlar bittikten sonra alınır.
         Splash s(false);
+        s.standartAdimlar(Tercihler(), [] {});
         s.start([] {});
-        QTest::qWait(9000);
+        QTest::qWait(9300);
         cek(s, QStringLiteral("acilis"));
     }
     kurulum();
