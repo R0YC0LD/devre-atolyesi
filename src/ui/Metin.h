@@ -2,7 +2,7 @@
 // kısayol listesi aynı tablodan üretilir.
 #pragma once
 #include "editor/Session.h"
-// Ad ve numara isteğe bağlı bir yerel dosyadan gelir: "Metin::kOgrenci" tanımlar.
+// Yerel dosya varsa adın yanına öğrenci numarasını da ekler: "Metin::kOgrenci" tanımlar.
 #if __has_include("ui/Kunye.yerel.h")
 #include "ui/Kunye.yerel.h"
 #endif
@@ -12,7 +12,7 @@ namespace Metin {
 inline const QString kUygulama = QStringLiteral("Devre Atölyesi");
 inline const QString kProje = QStringLiteral("Elektronik 1 Proje Ödevi");
 #if !__has_include("ui/Kunye.yerel.h")
-inline const QString kOgrenci;
+inline const QString kOgrenci = QStringLiteral("Onur Teryakioğlu");
 #endif
 inline const QString kUniversite = QStringLiteral("Marmara Üniversitesi");
 inline const QString kBolum = QStringLiteral("Elektrik-Elektronik Mühendisliği · 3. dönem projesi");
