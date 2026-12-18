@@ -1,5 +1,14 @@
 # Sürüm notları
 
+## 1.3.0, 18 Aralık 2026
+
+- Alt bölmede yeni "Hesap" sekmesi. Seçili elemanın uç gerilimleri, akımları ve gücü formülüyle, değerlerin yerine konduğu haliyle ve sonucuyla yazılır. Formülün sonucu simülatörün bulduğu değerle yan yana gösterilir, fark yüzde olarak yazılır.
+- Hesaplanan elemanlar: direnç, lamba, NTC, LDR, potansiyometre, kondansatör, bobin, diyot, LED, Schottky, varikap, zener, BJT, Darlington, MOSFET, güç MOSFET'i, JFET, opamp, karşılaştırıcı, sabit ve ayarlı regülatör, 555, köprü diyot, trafo, kaynaklar ve bağımlı kaynaklar.
+- Devreden tanınan düzenler: BJT gerilim bölücülü ve sabit baz kutuplaması (Thevenin eşdeğeri, yük doğrusu, Q noktası), zener regülatörü, RC ve RL zaman sabiti, eviren, evirmeyen, izleyici ve integral alıcı opamp, LM317 çıkış formülü, 555 kararsız ve tek kararlı çalışma.
+- Parça numaralı 74 modelin veri sayfası kaydı: üretici belgesinin adı, adresi ve en büyük değerleri. Hesap sekmesinde ve Model yöneticisinde görünür. Gerilim, akım veya güç sınırı aşılırsa uyarı yazılır. PDF belgeleri pakete konmaz, üreticinin sitesine bağlantı verilir.
+- Yeni parçalar: 1N4002, 1N4004, 1N5818, BAT54, BC546B, BC548B, BC556B, BC558B, BD135-16, BD136-16, TIP122, TIP127, 2N7002, IRFZ44N, TL082, L7809 ve 13 yeni 1N47xxA zener. Kütüphane 162 satır.
+- Özellikler bölümüne "Formüllü hesap" düğmesi eklendi.
+
 ## 1.2.0, 17 Aralık 2026
 
 - Kütüphane 133 satıra çıktı: parça numaralı diyot, zener, LED, BJT, Darlington, MOSFET, JFET, opamp, karşılaştırıcı, regülatör, 555, tristör, optokuplör, trafo ve bağımlı kaynaklar.
@@ -41,8 +50,10 @@
 - Eğri ailesinde şemadaki değerler, Ölçümler tablosu ve multimetre ilk eğriye aittir. En çok 12 eğri ve 20 000 tarama noktası kabul edilir.
 - Parça numaralı modeller veri sayfası değerlerinden hesaplandı, üreticinin SPICE modeli değildir. `EDU_` ile başlayanlar genel modeldir. Sıcaklık sabittir (27 °C). Tolerans alanı çözüme etki etmez.
 - Anahtarın durumu çözüm boyunca değişmez.
+- Hesap sekmesi devre düzenini bağlantılardan tanır. Tanımadığı düzende yalnız elemanın kendi formüllerini yazar, kutuplama veya kazanç formülü uydurmaz. Frekans analizinde yalnız direnç, kondansatör ve bobin hesaplanır.
+- Geçici rejimde ngspice'ın trapez yöntemi kondansatör ve diyot akımında adım adım küçük salınım üretebilir. Hesap sekmesi kondansatör akımını kısa bir aralığın ortalamasıyla karşılaştırır; multimetre ve şemadaki anlık akım bu salınımı gösterebilir.
 - Elektriksel elemanlar her zaman 12 birimlik ızgaraya oturur. "Yazıları ızgaraya oturt" yalnız etiketleri etkiler.
 - Bir proje tek şema sayfasıdır. Birden çok proje sekmelerde açılabilir.
 - Program dijital imza taşımaz, SmartScreen ilk açılışta uyarı gösterebilir.
 - Program ayrı, temiz bir Windows kurulumunda denenmedi. Paket, PATH'te Qt ve ngspice yokken bu bilgisayarda denendi.
-- ngspice 46 ve Qt 6.6.2 kullanıldı, ikisi de son sürüm değildir. Gerekçe docs/TEKNIK-MIMARI.md sonundadır.
+- ngspice 46 ve Qt 6.6.2 kullanıldı, ikisi de son sürüm değildir. Gerekçe docs/03-TEKNIK-MIMARI.md sonundadır.

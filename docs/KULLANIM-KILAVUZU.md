@@ -17,7 +17,7 @@ Ctrl+C, Ctrl+X ve Ctrl+V seçili devre parçasını sekmeler arasında da taşı
 
 ## Kütüphane ve hazır devreler
 
-Soldaki "Bileşenler" sekmesinde 133 satır vardır: pasif elemanlar, kaynaklar, diyot, zener, LED, BJT, MOSFET, JFET, opamp, regülatör, 555, tristör, optokuplör. Arama kutusu ad, parça numarası ve türe bakar.
+Soldaki "Bileşenler" sekmesinde 162 satır vardır: pasif elemanlar, kaynaklar, diyot, zener, LED, BJT, MOSFET, JFET, opamp, regülatör, 555, tristör, optokuplör. Arama kutusu ad, parça numarası ve türe bakar.
 
 "Hazır devreler" sekmesinde 60 devre konularına göre durur: doğrultucular, kırpıcılar, kenetleyiciler, opamp devreleri, filtreler, regülatörler, transistör devreleri, 555 ve karakteristik eğriler. Çift tıklayınca yeni sekmede açılır. "Ders notu" sekmesinde deney adımları yazar.
 
@@ -42,6 +42,7 @@ Araç çubuğundan analizi seçin ve F5'e basın.
 - **İki nokta arası gerilim:** Shift+P ile önce artı, sonra eksi ucu tıklayın. Farkın eğrisi grafiğe eklenir.
 - **Ölçüm tablosu:** Her gerilim, akım ve güç için en küçük, en büyük, tepeden tepeye, ortalama, etkin değer ve frekans. "Tabloyu kopyala" ile Excel'e yapıştırılır.
 - **Çalışma bölgesi:** Diyot veya transistör seçiliyken Özellikler bölümünde kesim, aktif, doyma veya kırılma durumu ve uç gerilimleri yazar.
+- **Hesap:** Bir eleman seçip alt bölmedeki "Hesap" sekmesini açın (veya Özellikler'deki "Formüllü hesap" düğmesine basın). Her satırda formül, değerlerin yerine konmuş hali ve sonuç yazar. Örneğin transistörde V<sub>BE</sub> = V<sub>B</sub> − V<sub>E</sub>, β = I<sub>C</sub>/I<sub>B</sub>, g<sub>m</sub> = I<sub>C</sub>/V<sub>T</sub>; gerilim bölücülü kutuplamada Thevenin eşdeğeri ve yük doğrusu. Formülün sonucu simülatörün değeriyle karşılaştırılır. Geçici rejimde değerler okuma noktasındandır; grafikte tıklayarak noktayı değiştirin. Parça numaralı elemanlarda veri sayfasının en büyük değerleri ve üreticinin PDF bağlantısı en altta yazar, sınır aşılırsa kırmızı uyarı çıkar.
 - **CSV:** Grafik > CSV olarak aktar. Ayırıcı noktalı virgül, ondalık ayırıcı virgüldür; Türkçe Excel doğrudan açar.
 
 ## Değerleri karşılaştırmak

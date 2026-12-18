@@ -114,6 +114,11 @@ void PropertyPanel::build()
             region->setText(text + (single || text.isEmpty() ? QString() : u'\n' + session_->readPointText())
                             + (session_->state() == Session::Current || text.isEmpty() ? QString() : QStringLiteral("\nGüncel değil")));
         };
+        auto* calc = new QPushButton(QStringLiteral("Formüllü hesap"));
+        calc->setToolTip(QStringLiteral("Alt bölmedeki Hesap sekmesini açar: uç gerilimleri, akımlar ve güç, formülleriyle."));
+        connect(calc, &QPushButton::clicked, this, [this] { if (calcRequested) calcRequested(); });
+        box->addWidget(calc);
+        calc->setVisible(def && def->spice != PartDef::Ground && def->spice != PartDef::NetLabel && def->spice != PartDef::Probe && def->spice != PartDef::None);
         if (def && !def->note.isEmpty()) box->addWidget(label(def->note, "ikincil"));
     } else if (session_ && selection_.size() > 1) {
         box->addWidget(label(QStringLiteral("%1 öge seçili").arg(selection_.size()), "kimlik"));

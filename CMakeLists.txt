@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(DevreAtolyesi VERSION 1.2.0 LANGUAGES CXX RC)
+project(DevreAtolyesi VERSION 1.3.0 LANGUAGES CXX RC)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -21,7 +21,7 @@ add_custom_command(TARGET cozucu POST_BUILD
 
 add_library(cekirdek STATIC
     src/domain/Units.cpp src/domain/Document.cpp src/domain/WireOps.cpp src/domain/Connectivity.cpp src/domain/Router.cpp
-    src/library/Library.cpp src/library/Modeller.cpp src/library/Katalog.cpp src/spice/NetlistBuilder.cpp src/spice/RuleCheck.cpp
+    src/library/Library.cpp src/library/Modeller.cpp src/library/Katalog.cpp src/library/VeriSayfalari.cpp src/spice/NetlistBuilder.cpp src/spice/RuleCheck.cpp
     src/persist/ProjectFile.cpp src/sim/Solver.cpp src/sim/Measurement.cpp)
 # windres boşluklu include yollarını işleyemez, bu yüzden yalnızca C++ derlemesine verilir.
 target_include_directories(cekirdek PUBLIC $<$<COMPILE_LANGUAGE:CXX>:${CMAKE_SOURCE_DIR}/src>)
@@ -29,7 +29,7 @@ target_compile_definitions(cekirdek PUBLIC APP_VERSION="${PROJECT_VERSION}")
 target_link_libraries(cekirdek PUBLIC QtDevre::Core)
 
 add_library(arayuz STATIC
-    src/editor/Session.cpp src/editor/SymbolPainter.cpp src/editor/SceneItems.cpp src/editor/SchematicView.cpp
+    src/editor/Session.cpp src/editor/Hesap.cpp src/editor/SymbolPainter.cpp src/editor/SceneItems.cpp src/editor/SchematicView.cpp
     src/ui/Theme.cpp src/ui/Icons.cpp src/ui/Metin.cpp src/ui/ValueEdit.cpp src/ui/LibraryPanel.cpp src/ui/PropertyPanel.cpp
     src/ui/InstrumentPanel.cpp src/ui/PlotWidget.cpp src/ui/BottomPanel.cpp
     src/app/Ornekler.cpp src/app/Tercihler.cpp src/app/Kurtarma.cpp src/app/Splash.cpp src/app/Pencereler.cpp src/app/Rapor.cpp src/app/MainWindow.cpp)
@@ -72,8 +72,13 @@ add_executable(ornek_testi tests/ornek_testi.cpp)
 target_link_libraries(ornek_testi PRIVATE arayuz)
 add_dependencies(ornek_testi DevreAtolyesi)
 
+add_executable(hesap_testi tests/hesap_testi.cpp)
+target_link_libraries(hesap_testi PRIVATE arayuz QtDevre::Test)
+add_dependencies(hesap_testi DevreAtolyesi)
+
 enable_testing()
 add_test(NAME ornek COMMAND ornek_testi)
 add_test(NAME cekirdek COMMAND cekirdek_testi)
 add_test(NAME model COMMAND model_testi)
 add_test(NAME arayuz COMMAND arayuz_testi)
+add_test(NAME hesap COMMAND hesap_testi)

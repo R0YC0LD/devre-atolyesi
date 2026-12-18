@@ -106,7 +106,8 @@ QVector<PartDef> buildParts()
     v << PartDef{q("zener"), q("Zener diyot"), zeners, q("D"), PartDef::Zener, kAnodeCathode,
                  {number("vz", "Zener gerilimi", "V", 5.1, 1, 200, "Örnek: 3,3, 5,1, 12"),
                   number("iz", "Test akımı", "A", 5e-3, 1e-6, 10, "Zener geriliminin tanımlandığı akım."),
-                  number("rz", "Dinamik direnç", "Ω", 10, 0, 1e6, "Test akımında gerilimin akımla değişimi. Küçük değer daha iyi sabitleme demektir. 0 verilirse genel eğitim modeli kullanılır.")},
+                  number("rz", "Dinamik direnç", "Ω", 10, 0, 1e6, "Test akımında gerilimin akımla değişimi. Küçük değer daha iyi sabitleme demektir. 0 verilirse genel eğitim modeli kullanılır."),
+                  text("parca", "Parça numarası", "", "Veri sayfası sınırları için. Örnek: 1N4733A. Boşsa genel zenerdir.")},
                  q("Ters kırılma, verilen gerilim, test akımı ve dinamik dirençle modellenir. Parça numaralı satırlar veri sayfası değerlerini kullanır.")};
     v << PartDef{q("led"), q("LED"), optics, q("D"), PartDef::Diode, kAnodeCathode, {model("LED_KIRMIZI")},
                  q("Işık yayan diyot. Işık şiddeti modellenmez."), q("D")};

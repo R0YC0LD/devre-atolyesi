@@ -380,6 +380,11 @@ void MainWindow::buildDocks()
     box->addWidget(scroll);
     right_ = dock(QStringLiteral("Özellikler"), "ozellikBolmesi", side, Qt::RightDockWidgetArea, true);
     properties_->modelInfoRequested = [this](const QString& m) { ModelPenceresi(session(), m, this).exec(); };
+    properties_->calcRequested = [this] {
+        bottom_->setCollapsed(false);
+        bottom_->setCurrentIndex(BottomPanel::Calc);
+        if (lower_->height() < height() * 2 / 5) resizeDocks({lower_}, {height() * 2 / 5}, Qt::Vertical);
+    };
     instruments_->pickRequested = [this](bool positive) { pickMeter(positive); };
 
     bottom_ = new BottomPanel;
@@ -488,7 +493,11 @@ MainWindow::Page& MainWindow::addPage(const Document& doc, const QString& path)
     };
     connect(&s->undoStack(), &QUndoStack::indexChanged, v, undoChanged);
     connect(&s->undoStack(), &QUndoStack::cleanChanged, v, undoChanged);
-    v->selectionChanged = [this, s, v] { if (s == session()) properties_->show(s, v->selection()); };
+    v->selectionChanged = [this, s, v] {
+        if (s != session()) return;
+        properties_->show(s, v->selection());
+        bottom_->setSelected(v->selection().size() == 1 ? *v->selection().begin() : QString());
+    };
     v->toolChanged = [this] { if (page()) refreshToolState(); };
     v->cursorMoved = [this](QPointF at) {
         position_->setText(QStringLiteral("X %1  Y %2").arg(int(std::lround(at.x() / kGrid))).arg(int(std::lround(at.y() / kGrid))));
@@ -566,6 +575,7 @@ void MainWindow::currentChanged()
     bottom_->show(session());
     instruments_->show(session());
     properties_->show(session(), view()->selection());
+    bottom_->setSelected(view()->selection().size() == 1 ? *view()->selection().begin() : QString());
     message_->clear();
     if (view()->zoomChanged) view()->zoomChanged();
     refresh();

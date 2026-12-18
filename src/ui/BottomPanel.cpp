@@ -9,6 +9,7 @@
 #include <QClipboard>
 #include <QHeaderView>
 #include <QPainter>
+#include <QScrollBar>
 #include <QTabBar>
 #include <QVBoxLayout>
 #include <algorithm>
@@ -101,7 +102,14 @@ BottomPanel::BottomPanel(QWidget* parent) : QTabWidget(parent)
     box->addLayout(head);
     box->addWidget(values_, 1);
     addTab(w, QStringLiteral("Ölçüm tablosu"));
-    connect(this, &QTabWidget::currentChanged, this, [this](int) { refreshValues(); });
+    calc_ = new QTextBrowser;
+    calc_->setOpenExternalLinks(true);
+    calc_->setStyleSheet(QStringLiteral("QTextBrowser { border: 0; padding: 6px 12px; }"));
+    addTab(calc_, QStringLiteral("Hesap"));
+    connect(this, &QTabWidget::currentChanged, this, [this](int) {
+        refreshValues();
+        refreshCalc();
+    });
 
     w = page(box);
     messages_ = table({QStringLiteral("Tür"), QStringLiteral("Öge"), QStringLiteral("Açıklama")});
@@ -176,6 +184,7 @@ void BottomPanel::refresh()
     plot_->refresh();
     refreshMessages();
     refreshValues();
+    refreshCalc();
     if (!session_) return;
 
     const QString log = session_->log().join(u'\n');
@@ -194,6 +203,64 @@ void BottomPanel::refresh()
     if (lesson_->property("kaynak").toString() != html) {
         lesson_->setProperty("kaynak", html);
         lesson_->setHtml(html);
+    }
+}
+
+void BottomPanel::setSelected(const QString& componentId)
+{
+    selected_ = componentId;
+    refreshCalc();
+}
+
+void BottomPanel::refreshCalc()
+{
+    if (currentIndex() != Calc) return;
+    const Theme& t = Theme::current();
+    const QString muted = t.inkMuted.name(), border = t.border.name(), head = t.header.name();
+    const Component* c = session_ && !selected_.isEmpty() ? session_->doc().find(selected_) : nullptr;
+    QString html;
+    if (!c) {
+        html = QStringLiteral("<p style='color:%1'>Şemada bir eleman seçin. Seçilen elemanın gerilim, akım ve güç hesabı formülleriyle burada gösterilir; "
+                              "her satırda formül, değerlerin yerine konduğu hali ve sonuç bulunur.</p>").arg(muted);
+    } else {
+        const Hesap h = session_->hesap(*c);
+        html = QStringLiteral("<table width='100%' cellspacing='0' cellpadding='0'><tr><td><span style='font-size:14px; font-weight:600'>%1</span>").arg(h.baslik.toHtmlEscaped());
+        if (!h.durum.isEmpty()) html += QStringLiteral("&nbsp;&nbsp;<span style='font-weight:600; color:%1'>%2</span>").arg(t.accent.name(), h.durum.toHtmlEscaped());
+        html += QStringLiteral("</td><td align='right' style='color:%1'>%2</td></tr></table>").arg(muted, h.okuma.toHtmlEscaped());
+        for (const QString& u : h.uyarilar)
+            html += QStringLiteral("<p style='margin:6px 0 0 0; color:%1; font-weight:600'>Uyarı: %2</p>").arg(t.error.name(), u);
+        for (const QString& b : h.bilgiler)
+            html += QStringLiteral("<p style='margin:6px 0 0 0; color:%1'>%2</p>").arg(t.warning.name(), b);
+        if (!h.bos.isEmpty()) html += QStringLiteral("<p style='color:%1'>%2</p>").arg(muted, h.bos.toHtmlEscaped());
+        for (const HesapBolumu& b : h.bolumler) {
+            html += QStringLiteral("<p style='margin:12px 0 4px 0; font-weight:600'>%1</p>").arg(b.baslik.toHtmlEscaped());
+            html += QStringLiteral("<table width='100%' cellspacing='0' cellpadding='4' style='border-collapse:collapse'>");
+            for (const HesapSatiri& s : b.satirlar) {
+                html += QStringLiteral("<tr><td width='22%' style='border-top:1px solid %1; color:%2'>%3</td>"
+                                       "<td width='30%' style='border-top:1px solid %1'>%4</td>"
+                                       "<td width='30%' style='border-top:1px solid %1; color:%2'>%5</td>"
+                                       "<td align='right' style='border-top:1px solid %1; font-weight:600; white-space:nowrap'>%6</td></tr>")
+                            .arg(border, muted, s.ad.toHtmlEscaped(), s.formul, s.yerine, s.sonuc);
+                if (!s.aciklama.isEmpty())
+                    html += QStringLiteral("<tr><td></td><td colspan='3' style='color:%1; padding-top:0'>%2</td></tr>").arg(muted, s.aciklama);
+            }
+            html += QStringLiteral("</table>");
+        }
+        if (h.veri) {
+            const VeriSayfasi& v = *h.veri;
+            html += QStringLiteral("<p style='margin:14px 0 4px 0; font-weight:600'>Veri sayfası: %1</p><table cellspacing='0' cellpadding='3' style='background:%2'>")
+                        .arg(v.parca.toHtmlEscaped(), head);
+            for (const QString& s : v.satirlar) html += QStringLiteral("<tr><td>%1</td></tr>").arg(s.toHtmlEscaped());
+            html += QStringLiteral("</table><p style='margin:4px 0 0 0; color:%1'>%2 · <a href='%3'>üreticinin PDF belgesi</a></p>")
+                        .arg(muted, v.belge.toHtmlEscaped(), v.adres.toHtmlEscaped());
+        }
+        html += QStringLiteral("<p style='margin:12px 0 0 0; color:%1'>V<sub>T</sub> = kT/q = 25,87 mV (27 °C). Eğitim amaçlı hesaptır; sonuçlar simülasyon modeline dayanır, gerçek ölçüm yerine geçmez.</p>").arg(muted);
+    }
+    if (calc_->property("kaynak").toString() != html) {
+        const int y = calc_->verticalScrollBar()->value();
+        calc_->setProperty("kaynak", html);
+        calc_->setHtml(html);
+        calc_->verticalScrollBar()->setValue(y);
     }
 }
 

@@ -313,6 +313,7 @@ ModelPenceresi::ModelPenceresi(Session* session, const QString& secili, QWidget*
     liste_ = new QListWidget;
     liste_->setFixedWidth(220);
     ayrinti_ = new QTextBrowser;
+    ayrinti_->setOpenExternalLinks(true);
     orta->addWidget(liste_);
     orta->addWidget(ayrinti_, 1);
     box->addLayout(orta, 1);
@@ -375,9 +376,16 @@ void ModelPenceresi::goster()
         return QStringLiteral("<tr><td style='padding:3px 14px 3px 0'><b>%1</b></td><td style='padding:3px 0'>%2</td></tr>")
             .arg(baslik, deger.isEmpty() ? QStringLiteral("Belirtilmemiş") : deger.toHtmlEscaped());
     };
+    QString veriSatiri;
+    if (const VeriSayfasi* v = Library::veriSayfasi(m->name)) {
+        veriSatiri = satir(QStringLiteral("Sınırlar"), v->satirlar.join(QStringLiteral("; ")));
+        veriSatiri += QStringLiteral("<tr><td style='padding:3px 14px 3px 0'><b>Veri sayfası</b></td><td style='padding:3px 0'><a href='%1'>%2</a></td></tr>")
+                          .arg(v->adres.toHtmlEscaped(), v->belge.toHtmlEscaped());
+    }
     ayrinti_->setHtml(QStringLiteral("<table>") + satir(QStringLiteral("Ad"), m->name) + satir(QStringLiteral("Tür"), m->type)
                       + satir(QStringLiteral("Kaynak"), m->source) + satir(QStringLiteral("Lisans"), m->license)
                       + satir(QStringLiteral("Doğrulama"), m->verifiedOn) + satir(QStringLiteral("Not"), m->notes)
+                      + veriSatiri
                       + satir(QStringLiteral("Kullanan"), kullanan.isEmpty() ? QStringLiteral("Bu projede kullanılmıyor") : kullanan.join(QStringLiteral(", ")))
                       + QStringLiteral("</table><pre style='font-family:Consolas; white-space:pre-wrap'>") + m->text.toHtmlEscaped() + QStringLiteral("</pre>"));
 }

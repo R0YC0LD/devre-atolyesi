@@ -1,4 +1,4 @@
-// Alt bölme: grafik, ölçüm listesi, mesajlar, SPICE günlüğü, netlist ve ders notu.
+// Alt bölme: grafik, ölçüm listesi, seçili elemanın hesabı, mesajlar, SPICE günlüğü, netlist ve ders notu.
 #pragma once
 #include "ui/PlotWidget.h"
 
@@ -12,12 +12,14 @@
 
 class BottomPanel : public QTabWidget {
 public:
-    enum Tab { Plot, Values, Messages, LessonNote, SpiceText, Log };
+    enum Tab { Plot, Values, Calc, Messages, LessonNote, SpiceText, Log };
 
     explicit BottomPanel(QWidget* parent = nullptr);
 
     void show(Session* session);
     void refresh();
+    // Hesap sekmesinde gösterilecek eleman; boşsa seçim yoktur.
+    void setSelected(const QString& componentId);
     void note(Finding::Severity severity, const QString& text);
     void forget(Session* session) { notes_.remove(session); }
     PlotWidget* plot() const { return plot_; }
@@ -30,6 +32,7 @@ public:
 private:
     void refreshMessages();
     void refreshValues();
+    void refreshCalc();
     void fillValues();
     void copyValues();
 
@@ -43,6 +46,8 @@ private:
     QPlainTextEdit* log_;
     QPlainTextEdit* netlist_;
     QTextBrowser* lesson_;
+    QTextBrowser* calc_;
+    QString selected_;
     QToolButton* collapse_;
     bool collapsed_ = false;
     QVector<Finding> shown_;

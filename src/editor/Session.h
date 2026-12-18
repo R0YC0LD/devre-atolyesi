@@ -1,5 +1,6 @@
 // Açık bir projenin durumu: devre modeli, geri alma geçmişi, netlist, kural bulguları ve son çözüm.
 #pragma once
+#include "editor/Hesap.h"
 #include "sim/Solver.h"
 #include "spice/Netlist.h"
 
@@ -76,6 +77,8 @@ public:
     QString componentReading(const Component& c) const;
     // Diyot ve transistörün okuma noktasındaki çalışma bölgesi ve uç gerilimleri.
     QString workingPoint(const Component& c) const;
+    // Seçili elemanın formüllü hesabı (Hesap.cpp).
+    Hesap hesap(const Component& c) const;
     double readPoint() const;
     // "t = 5 ms", "frekans = 1 kHz", "V1 = 2 V, I1 = 10 µA"
     QString readPointText() const;

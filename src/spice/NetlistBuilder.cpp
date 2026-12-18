@@ -42,6 +42,16 @@ struct Writer {
         if (vector.startsWith(QLatin1Char('@')) && doc.analysis.type != AnalysisSettings::Ac) saves << vector;
     }
 
+    void internal(const Component& c, const QString& device, std::initializer_list<const char*> names)
+    {
+        if (doc.analysis.type == AnalysisSettings::Ac) return;
+        for (const char* n : names) {
+            const QString v = QStringLiteral("@%1[%2]").arg(device.toLower(), QLatin1String(n));
+            out.internals[c.id].insert(QLatin1String(n), v);
+            saves << v;
+        }
+    }
+
     // Ucu 0 V'luk bir kaynakla seri bağlar, böylece akım her analizde okunur. Pozitif yön uçtan içeridir.
     QString metered(const Component& c, const QString& device, int pin, const QString& node, const QString& label, bool outward = false)
     {
@@ -216,6 +226,7 @@ void writeDevices(Writer& w, const std::function<QString(const QString&, int)>& 
             twoPin(d, model);
             w.addModel(model);
             w.current(c, label, QStringLiteral("@%1[id]").arg(d.toLower()));
+            w.internal(c, d, {"gd"});
             break;
         }
         case PartDef::Zener: {
@@ -233,6 +244,7 @@ void writeDevices(Writer& w, const std::function<QString(const QString&, int)>& 
                 w.models << QStringLiteral(".model %1 D(IS=1n RS=1 N=1.5 BV=%2 IBV=%3)").arg(own, v("vz"), v("iz"));
             }
             w.current(c, label, QStringLiteral("@%1[id]").arg(d.toLower()));
+            w.internal(c, d, {"gd"});
             break;
         }
         case PartDef::Bjt: {
@@ -242,6 +254,7 @@ void writeDevices(Writer& w, const std::function<QString(const QString&, int)>& 
             for (const QString& t : {QStringLiteral("C"), QStringLiteral("B"), QStringLiteral("E")})
                 w.current(c, QStringLiteral("I%1(%2)").arg(t, c.refdes),
                           QStringLiteral("@%1[i%2]").arg(d.toLower(), t.toLower()));
+            w.internal(c, d, {"gm", "gpi", "go"});
             break;
         }
         case PartDef::Mosfet: {
@@ -249,6 +262,7 @@ void writeDevices(Writer& w, const std::function<QString(const QString&, int)>& 
             w.lines << QStringLiteral("%1 %2 %3 %4 %4 %5 W=%6 L=%7").arg(d, n(0), n(1), n(2), model, v("w"), v("l"));
             w.addModel(model);
             w.current(c, QStringLiteral("ID(%1)").arg(c.refdes), QStringLiteral("@%1[id]").arg(d.toLower()));
+            w.internal(c, d, {"gm", "gds", "von", "vdsat"});
             break;
         }
         case PartDef::Jfet:
@@ -257,6 +271,7 @@ void writeDevices(Writer& w, const std::function<QString(const QString&, int)>& 
             const QString drain = w.metered(c, d, 0, n(0), QStringLiteral("ID(%1)").arg(c.refdes));
             w.lines << QStringLiteral("%1 %2 %3 %4 %5").arg(d, drain, n(1), n(2), model);
             w.addModel(model);
+            w.internal(c, d, {"gm", "gds"});
             break;
         }
         case PartDef::Photodiode: {

@@ -69,6 +69,14 @@ Transistör veya diyot seçiliyken kesim, aktif, doyma ya da kırılma durumu il
 
 ![Aktif bölgedeki transistörün değerleri](docs/gorseller/calisma-bolgesi.png)
 
+### Formüllü hesap
+
+Bir eleman seçip alttaki "Hesap" sekmesini açın. Her satırda formül, değerlerin yerine konmuş hali ve sonuç yazar; sonuç simülatörün bulduğu değerle karşılaştırılır. Transistörde V<sub>BE</sub>, V<sub>CE</sub>, β, g<sub>m</sub>, r<sub>π</sub>, gerilim bölücülü kutuplamanın Thevenin eşdeğeri ve yük doğrusu; zenerde regülatör hesabı; opampta kazanç; 555'te frekans ve doluluk oranı bulunur. Parça numaralı elemanlarda veri sayfasının en büyük değerleri ve üreticinin PDF bağlantısı da yazar, sınır aşılırsa uyarı çıkar.
+
+![Ortak emiterli devrede transistörün formüllü hesabı](docs/gorseller/hesap-transistor.png)
+
+![555 kararsız çalışmada frekans hesabı](docs/gorseller/hesap-555.png)
+
 ### Deney raporu ve koyu tema
 
 `Ctrl+P` şemayı, eleman listesini, grafiği, ölçümleri ve yorumunuzu tek PDF'te toplar. Koyu tema Araçlar > Ayarlar altındadır.
@@ -77,7 +85,7 @@ Transistör veya diyot seçiliyken kesim, aktif, doyma ya da kırılma durumu il
 
 ## Kütüphane
 
-133 satır: direnç, kondansatör, bobin, trafo, kaynaklar, 1N4148 ve 1N4007 gibi diyotlar, Schottky, zener, LED, BC547 ve 2N3904 gibi transistörler, Darlington, MOSFET, JFET, opamp, regülatör, 555, tristör, optokuplör. Parça numaralı modeller veri sayfalarındaki değerlerden hesaplandı, üreticinin kendi SPICE modeli değildir. Kendi `.model` satırlarınızı da ekleyebilirsiniz.
+162 satır: direnç, kondansatör, bobin, trafo, kaynaklar, 1N4148 ve 1N4007 gibi diyotlar, Schottky, zener, LED, BC547 ve 2N3904 gibi transistörler, Darlington, MOSFET, JFET, opamp, regülatör, 555, tristör, optokuplör. Parça numaralı modeller veri sayfalarındaki değerlerden hesaplandı, üreticinin kendi SPICE modeli değildir. 74 parçanın veri sayfası kaydı (en büyük değerler ve üreticinin bağlantısı) programdadır; PDF dosyaları pakete konmaz. Kendi `.model` satırlarınızı da ekleyebilirsiniz.
 
 ## Kısayollar
 

@@ -727,6 +727,14 @@ void karsilastirmaAkisi(MainWindow& w)
     kontrol(bolge(4, "Q1").startsWith(u"Aktif bölge"), "kutuplanmış BJT aktif bölgede");
     w.view()->setSelection({parca(w.session(), "Q1")->id});
     cek(&w, "calisma-bolgesi");
+    w.bottom()->setCurrentIndex(BottomPanel::Calc);
+    auto* hesap = dynamic_cast<QTextBrowser*>(w.bottom()->widget(BottomPanel::Calc));
+    const QString hesapMetni = hesap ? hesap->toPlainText() : QString();
+    kontrol(hesapMetni.contains(QStringLiteral("Baz-emetör gerilimi")) && hesapMetni.contains(QStringLiteral("VBE = VB − VE")), "hesap sekmesinde VBE formülü");
+    kontrol(hesapMetni.contains(QStringLiteral("Thevenin gerilimi")), "gerilim bölücü kutuplama hesabı");
+    cek(&w, "hesap-bjt");
+    w.view()->setSelection({});
+    kontrol(hesap && hesap->toPlainText().contains(QStringLiteral("eleman seçin")), "seçim yokken hesap sekmesi yol gösteriyor");
     kontrol(bolge(5, "D1").startsWith(u"Kırılma"), "zener kırılma bölgesinde");
     bolge(6, "M1");
     s = w.session();

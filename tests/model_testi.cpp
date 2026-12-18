@@ -102,7 +102,9 @@ void diodes()
         {"schottky|model=1N5817", 1, 0.38, 0.45}, {"schottky|model=1N5819", 1, 0.4, 0.6}, {"schottky|model=1N5822", 3, 0.4, 0.525},
         {"schottky|model=BAT85", 1e-3, 0.1, 0.32}, {"led|model=LED_WP7113ID", 0.01, 1.85, 1.95}, {"led|model=LED_WP7113GD", 0.01, 1.95, 2.05},
         {"led|model=LED_WP7113YD", 0.01, 1.9, 2}, {"led|model=LED_WP7113F3C", 0.02, 1.15, 1.25}, {"led|model=LED_MAVI", 0.02, 3.1, 3.3},
-        {"led|model=LED_BEYAZ", 0.02, 3, 3.2}};
+        {"led|model=LED_BEYAZ", 0.02, 3, 3.2}, {"diode|model=1N4002", 1, 0.85, 1.1}, {"diode|model=1N4004", 1, 0.85, 1.1},
+        {"schottky|model=1N5818", 1, 0.45, 0.55}, {"schottky|model=BAT54", 1e-4, 0.18, 0.24}, {"schottky|model=BAT54", 1e-3, 0.26, 0.32},
+        {"schottky|model=BAT54", 0.01, 0.33, 0.4}, {"schottky|model=BAT54", 0.1, 0.55, 0.8}};
     for (const auto& f : forward) {
         Bench b;
         b.source("idc", f.i, "0 A");
@@ -134,7 +136,10 @@ void transistors()
         {"pnp", "BC327-25", -1, 0.1, 1, 160, 400}, {"npn", "2N3904", 1, 0.01, 1, 100, 300}, {"pnp", "2N3906", -1, 0.01, 1, 100, 300},
         {"npn", "2N2222A", 1, 0.15, 10, 100, 300}, {"pnp", "2N2907A", -1, 0.15, 10, 100, 300}, {"npn", "BD139-16", 1, 0.15, 2, 100, 250},
         {"pnp", "BD140-16", -1, 0.15, 2, 100, 250}, {"npn", "TIP31C", 1, 1, 4, 25, 100}, {"pnp", "TIP32C", -1, 1, 4, 25, 100},
-        {"npn", "2N3055", 1, 4, 4, 20, 70}, {"pnp", "MJ2955", -1, 4, 4, 20, 70}, {"darln", "TIP120", 1, 3, 3, 1000, 20000}, {"darlp", "TIP125", -1, 3, 3, 1000, 20000}};
+        {"npn", "2N3055", 1, 4, 4, 20, 70}, {"pnp", "MJ2955", -1, 4, 4, 20, 70}, {"darln", "TIP120", 1, 3, 3, 1000, 20000}, {"darlp", "TIP125", -1, 3, 3, 1000, 20000},
+        {"npn", "BC546B", 1, 2e-3, 5, 200, 450}, {"npn", "BC548B", 1, 2e-3, 5, 200, 450}, {"pnp", "BC556B", -1, 2e-3, 5, 200, 450},
+        {"pnp", "BC558B", -1, 2e-3, 5, 200, 450}, {"npn", "BD135-16", 1, 0.15, 2, 100, 250}, {"pnp", "BD136-16", -1, 0.15, 2, 100, 250},
+        {"darln", "TIP122", 1, 3, 3, 1000, 20000}, {"darlp", "TIP127", -1, 3, 3, 1000, 20000}};
     for (const auto& g : gains) {
         Bench b;
         b.source("vdc", g.sign * g.vce, "C 0");
@@ -146,6 +151,7 @@ void transistors()
     const struct { const char* part; const char* model; int sign; double vgs, id, most, vthLow, vthHigh, ith; } fets[] = {
         {"nguc", "2N7000", 1, 10, 0.5, 5, 0.8, 3, 1e-3}, {"nguc", "BS170", 1, 10, 0.2, 5, 0.8, 3, 1e-3}, {"nguc", "IRF520", 1, 10, 5.5, 0.27, 2, 4, 250e-6},
         {"nguc", "IRF540N", 1, 10, 33, 0.04, 2, 4, 250e-6}, {"nguc", "IRLZ44", 1, 5, 31, 0.028, 1, 2, 250e-6},
+        {"nguc", "2N7002", 1, 10, 0.5, 7.5, 1, 2.5, 250e-6}, {"nguc", "IRFZ44N", 1, 10, 25, 0.0175, 2, 4, 250e-6},
         {"pguc", "BS250", -1, 10, 0.2, 14, 1, 3.5, 1e-3}, {"pguc", "IRF9540", -1, 10, 11, 0.2, 2, 4, 250e-6}};
     for (const auto& f : fets) {
         Bench b;
@@ -240,7 +246,7 @@ void blocks()
 {
     std::printf("\n[Regülatörler ve tümdevreler]\n");
     const struct { const char* spec; double in, load, out; } regs[] = {
-        {"regulator|model=LM7805", 12, 10, 5}, {"regulator|model=LM7812", 18, 24, 12}, {"regulator|model=LM7815", 22, 30, 15},
+        {"regulator|model=LM7805", 12, 10, 5}, {"regulator|model=LM7812", 18, 24, 12}, {"regulator|model=LM7815", 22, 30, 15}, {"regulator|model=L7809", 14, 18, 9},
         {"negregulator|model=LM7905", -12, 10, -5}, {"negregulator|model=LM7912", -18, 24, -12}};
     for (const auto& r : regs) {
         Bench b;
@@ -448,6 +454,21 @@ void everyItem()
 
 }
 
+void datasheets()
+{
+    std::printf("\n[Veri sayfası kayıtları]\n");
+    int sayi = 0;
+    for (const ModelInfo& m : Library::partModels()) {
+        if (m.genericPart) continue;
+        const VeriSayfasi* v = Library::veriSayfasi(m.name);
+        ++sayi;
+        const bool tamam = v && v->adres.startsWith(QStringLiteral("https://")) && !v->satirlar.isEmpty() && std::isfinite(v->gerilim);
+        tamam ? ++passed : ++failed;
+        if (!tamam) std::printf("HATA  %s veri sayfası kaydı yok veya eksik\n", m.name.toUtf8().constData());
+    }
+    std::printf("  %d parça numaralı modelin veri sayfası kaydı denetlendi\n", sayi);
+}
+
 int main(int argc, char** argv)
 {
     QCoreApplication app(argc, argv);
@@ -458,6 +479,7 @@ int main(int argc, char** argv)
     blocks();
     passives();
     everyItem();
+    datasheets();
     std::printf("\n%d geçti, %d kaldı\n", passed, failed);
     return failed ? 1 : 0;
 }

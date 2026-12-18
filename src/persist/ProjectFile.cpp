@@ -94,6 +94,8 @@ Component componentFromJson(const QJsonObject& o, QStringList* warnings)
     }
     // 1.2'den önceki dosyalarda dinamik direnç yoktu, 0 eski modeli korur.
     if (def->spice == PartDef::Zener && !c.props.contains(k("rz"))) c.props.insert(k("rz"), PropertyValue::num(0));
+    // 1.3'te eklenen parça numarası boş kalabilir; eski dosyalar için uyarı gerekmez.
+    if (def->spice == PartDef::Zener && !c.props.contains(k("parca"))) c.props.insert(k("parca"), PropertyValue::str(QString()));
     for (const PropertyDef& p : def->props)
         if (!c.props.contains(p.key)) {
             c.props.insert(p.key, p.initial);

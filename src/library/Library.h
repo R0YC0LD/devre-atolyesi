@@ -57,6 +57,18 @@ struct ModelInfo {
     bool genericPart = true;  // gerçek bir parça numarasına dayanmıyor
 };
 
+// Üretici veri sayfasından sınırlar. Sayfada olmayan sınır NaN'dir. "gerilim" diyotta VRRM, BJT'de VCEO,
+// FET'te VDS, zenerde VZ, opampta toplam besleme, regülatörde en büyük giriş (LM317'de giriş-çıkış farkı) gerilimidir.
+struct VeriSayfasi {
+    QString parca;
+    QString belge;
+    QString adres;
+    double gerilim = 0, akim = 0, guc = 0;
+    QString kosul;  // güç sınırının koşulu, boşsa 25 °C ortam ve soğutucusuz
+    double zenerTest = 0, zenerDiz = 0;
+    QStringList satirlar;
+};
+
 // Kütüphane ağacındaki satır. "spec", create() için bileşen türü ve başlangıç değerleridir: "npn|model=BC547B", "zener|vz=5.1;iz=0.049".
 struct LibraryItem {
     QString spec;
@@ -81,6 +93,8 @@ QString modelTypeOf(const PartDef& def);
 
 // Frekans analizinde giriş, DC taramada taranan kaynağın kimliği. Uygun kaynak yoksa boş döner.
 QString sweepSource(const Document& doc);
+// Model adına veya zener parça numarasına göre. Kayıt yoksa nullptr.
+const VeriSayfasi* veriSayfasi(const QString& parca);
 QString familySource(const Document& doc);
 QString sourceUnit(const Document& doc, const QString& componentId);
 QVector<Component> sources(const Document& doc);

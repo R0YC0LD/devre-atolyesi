@@ -24,6 +24,8 @@ struct Netlist {
     QString text;
     NetMap nets;
     QHash<QString, QVector<CurrentVector>> currents;  // bileşen kimliğine göre
+    // Bileşen kimliği -> iç büyüklük ("gm", "gds") -> ngspice vektörü. Frekans analizinde boştur.
+    QHash<QString, QHash<QString, QString>> internals;
     QHash<QString, QString> deviceOf;                 // SPICE adı (küçük harf) -> bileşen kimliği
     QString axisName, axisUnit;                       // yatay eksen: "zaman", "frekans" veya taranan kaynak
     QString familyName, familyUnit;

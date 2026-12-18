@@ -14,6 +14,7 @@ public:
     void focusFirstField();
 
     std::function<void(const QString& model)> modelInfoRequested;
+    std::function<void()> calcRequested;
 
 private:
     void build();
